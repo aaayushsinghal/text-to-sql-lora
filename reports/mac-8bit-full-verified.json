@@ -1,0 +1,72 @@
+{
+  "purpose": "Full training integrity and raw inference smoke test on three known cases. No benchmark.",
+  "model": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "bits": 8,
+    "group_size": 64,
+    "device": "Apple M5",
+    "backend": "mlx-metal",
+    "quantized": true,
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.29.1",
+      "transformers": "4.57.3",
+      "sqlglot": "28.0.0"
+    },
+    "generation": {
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "max_context": 4096
+    },
+    "adapter": "models/mac-8bit-full",
+    "adapter_sha256": "10d311e1ba424322d6baf6999b442f010c263d0d5fd91cee66c1910751127505"
+  },
+  "examples": 5967,
+  "updates": 1492,
+  "initial_validation_loss": 0.33856201171875,
+  "final_validation_loss": 0.163421630859375,
+  "monitor_examples": 16,
+  "seconds": 2682.52,
+  "peak_gb": 4.496,
+  "pilot_preserved": true,
+  "all_weights_verified": true,
+  "smoke": {
+    "metric": "local_execution_agreement",
+    "count": 3,
+    "correct": 1,
+    "accuracy": 0.3333333333333333,
+    "gold_errors": 0,
+    "prediction_errors": 1,
+    "details": [
+      {
+        "id": 61,
+        "db_id": "student_assessment",
+        "question": "What are the first and last names of all the candidates?",
+        "gold_sql": "SELECT T2.first_name ,  T2.last_name FROM candidates AS T1 JOIN people AS T2 ON T1.candidate_id = T2.person_id",
+        "predicted_sql": "SELECT first_name ,  last_name FROM Candidates",
+        "correct": false,
+        "status": "prediction_error",
+        "error": "SQLite rejected query: no such column: first_name"
+      },
+      {
+        "id": 3750,
+        "db_id": "program_share",
+        "question": "find the number of different programs that are broadcast during night time.",
+        "gold_sql": "SELECT count(DISTINCT program_id) FROM broadcast WHERE time_of_day  =  'Night'",
+        "predicted_sql": "SELECT count(DISTINCT T1.program_id) FROM broadcast AS T1 JOIN program AS T2 ON T1.program_id  =  T2.program_id WHERE T1.time_of_day  =  \"night\"",
+        "correct": false,
+        "status": "ok"
+      },
+      {
+        "id": 1790,
+        "db_id": "small_bank_1",
+        "question": "Find the checking balance and saving balance in the Brown’s account.",
+        "gold_sql": "SELECT T2.balance ,  T3.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid JOIN savings AS T3 ON T1.custid  =  T3.custid WHERE T1.name  =  'Brown'",
+        "predicted_sql": "SELECT T1.balance ,  T2.balance FROM checking AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid WHERE T1.custid  =  (SELECT custid FROM accounts WHERE name  =  \"Brown\")",
+        "correct": true,
+        "status": "ok"
+      }
+    ]
+  }
+}

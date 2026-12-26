@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-16T14:40:23.549262+05:30",
+  "pid": 49518,
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    ".venv/bin/python",
+    "-u",
+    "-m",
+    "text2sql.train_mac",
+    "--examples",
+    "0",
+    "--max-length",
+    "3072",
+    "--check-targets",
+    "--expect-count",
+    "5967",
+    "--monitor-max-length",
+    "1024",
+    "--output",
+    "models/mac-8bit-full"
+  ],
+  "trainer_sha256": "75eb1471cb46bbd1df43a89554c973b6706ebb8d15291ba5b78e24b4f15c53be",
+  "pilot_sha256": "fb878dff8bb00bdba5054e36f0404b1832c3fb8a0e68187a0d0ff68984ebc5be"
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+mlx==0.32.5
+mlx-metal==0.32.5
+mlx-lm==0.29.1

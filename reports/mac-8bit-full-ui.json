@@ -1,0 +1,28 @@
+{
+  "purpose": "Three previously reviewed questions with repairs enabled. A smoke test only.",
+  "adapter": "models/mac-8bit-full",
+  "write_rejected": true,
+  "results": [
+    {
+      "id": 61,
+      "sql": "SELECT \"People\".first_name, last_name FROM Candidates JOIN \"People\" ON \"candidates\".\"candidate_id\" = \"People\".\"person_id\"",
+      "status": "Applied foreign-key join. Review it, then click Run SQL.",
+      "result_status": "8 rows returned.",
+      "agreement": true
+    },
+    {
+      "id": 3750,
+      "sql": "SELECT COUNT(DISTINCT T1.program_id) FROM broadcast AS T1 JOIN program AS T2 ON T1.program_id = T2.program_id WHERE T1.time_of_day = 'Night'",
+      "status": "Applied value capitalization. Review it, then click Run SQL.",
+      "result_status": "1 rows returned.",
+      "agreement": true
+    },
+    {
+      "id": 1790,
+      "sql": "SELECT T1.balance ,  T2.balance FROM checking AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid WHERE T1.custid  =  (SELECT custid FROM accounts WHERE name  =  \"Brown\")",
+      "status": "SQL generated. Review it, then click Run SQL.",
+      "result_status": "1 rows returned.",
+      "agreement": true
+    }
+  ]
+}

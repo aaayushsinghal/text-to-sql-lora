@@ -1,0 +1,60 @@
+{
+  "Invalid table or column": {
+    "3602": "Duration belongs to files. Join song to files by f_id before taking the maximum for each language.",
+    "74": "Candidates has no email field. Match candidate_id to People.person_id and filter the email there.",
+    "4641": "Days belongs to Course. The repaired filter runs, but the output is still a course ID. The reference requests the course name and needs no department join.",
+    "4363": "Staff_Roles owns the description. Repairing that alias leaves grouping by role and omits staff ID. Review the reference too. A global LIMIT 1 cannot generally answer a question about each staff member.",
+    "4360": "The database uses the British spelling Organisations. Correcting the table spelling preserves the rest of this query.",
+    "3900": "EmployeeID belongs to Physician. The alias correction matches the reference, but grouping unique department IDs and counting department rows does not measure staffing. Treat this match cautiously.",
+    "1800": "Accounts has no balance. Join checking and savings by custid, sum both balances for each account, and use average savings only as the threshold. There are two possible balance columns, so automatic selection is unsafe.",
+    "4381": "Project_Outcomes contains the outcome code. Follow that key to Research_Outcomes for the description.",
+    "1790": "Read both balances from checking and savings. The retry also interprets the possessive in Brown’s account as the account name Brown.",
+    "3979": "Trained_In has no Name. Select the Procedures alias for the treatment name and keep the physician filter. The nested query makes a blanket alias change risky.",
+    "4370": "The new join locates the type description, but the filter still tests project details. Filter organisation_details on Organisations and remove the project join.",
+    "3838": "The name lives in Students. The retry joins it by student_id while preserving the minimum enrolment count.",
+    "4353": "Research_Staff has no role_code. The retry runs but still lists roles without filtering. Read Staff_Roles directly and filter role_code for researcher.",
+    "3817": "Join Subjects by subject_id to retrieve the subject name before counting courses in each group.",
+    "3594": "The format is stored in files. Join by f_id, then apply the format and resolution filters. Check duplicates if generalizing the reference INTERSECT.",
+    "61": "Names are stored in People. Join Candidates.candidate_id to People.person_id to retrieve them.",
+    "1685": "Ticket price belongs to exhibition. Join it to the attendance records by exhibition ID and keep the OR condition."
+  },
+  "Wrong table, field or relationship": {
+    "2031": "The question asks about managers. Group and display manager_name instead of representative_name.",
+    "2646": "Tax is a source system code. Join the cross-reference table through master_customer_id and apply the code filter there.",
+    "3614": "English identifies a language here. Use the languages field and its stored value english in the minimum-rating subquery.",
+    "2344": "The relevant year is when the campus opened. Joining fee records introduces unrelated years and repeated rows.",
+    "1993": "Count company rows. The generated query counts gas stations, which are a different entity.",
+    "4668": "Use the faculty member’s own building. Department membership returns 21 rows where the reference returns 20.",
+    "3830": "The reference uses completion dates from enrolment records linked by registration_id. The generated query returns test dates. Check how completion is defined for failed tests.",
+    "3931": "Count patients assigned through Patient.PCP. Counting department affiliations answers a different question.",
+    "2351": "Ranking by faculty size is correct, but the selected campus field is an ID. Join campuses and return the campus name.",
+    "3828": "Use registration_id to reach the enrolment date. Keep the passing-result filter on tests.",
+    "3543": "Rank by song rating. The extra genre join orders by the genre’s rating and changes the top three.",
+    "94": "Restrict addresses to people who are students through the people_addresses link. Listing all address cities includes other people."
+  },
+  "Filter, aggregation, duplicates or set logic": {
+    "3982": "A procedure can involve multiple physicians. Exclude every procedure associated with John Wen using NOT EXISTS or EXCEPT. A row for another physician does not establish absence.",
+    "105": "The registration order is correct. Join courses and restrict the results to statistics before sorting.",
+    "3562": "Group by gender and return a count with each label. The generated UNION repeats two identical count columns and assumes lowercase labels.",
+    "2383": "Use the stored faculty total for the campus and year with the fewest degrees in 2001. Counting faculty records counts observations across years.",
+    "2360": "Compare each 2002 faculty total with the largest 2002 total in Orange County. Only the comparison group should be restricted to Orange.",
+    "3950": "Multiple procedures duplicate a patient. Return distinct names for room 111 as required by the reference. Two rows reduce to one.",
+    "2008": "Grouping alone picks a single market value from each industry in SQLite. Sum market values within each group.",
+    "6601": "The reference lists unique locations. DISTINCT reduces 12 station rows to three locations. Do not add DISTINCT globally.",
+    "4832": "The set difference compares names with winning aircraft IDs. Exclude winning IDs first and then project aircraft names."
+  },
+  "Value capitalization": {
+    "3750": "The stored value is Night. The lowercase literal misses it. The unique capitalization lookup restores the distinct program count.",
+    "3621": "The language is stored as english. Correct the literal and keep the rating order."
+  },
+  "Only column order differs": {
+    "1674": "The query returns artist name then theme. The reference lists theme then name. Swapping the two columns reproduces every reference row.",
+    "3563": "The query lists language then average. The reference lists average then language. The values and multiplicities match after swapping columns.",
+    "3561": "The query lists gender then count. The reference lists count then gender. The values and multiplicities match after swapping columns."
+  },
+  "Question and reference may disagree": {
+    "3530": "The question asks for the latest song name. Both queries identify the same song, but the reference also returns the release date. Review the expected output shape.",
+    "90": "The question says registered, while the reference orders attendance dates. The prediction orders registration dates. Keep the mismatch pending review.",
+    "89": "This paraphrase also asks about registration for course 301. The reference uses attendance dates. Treat this as the same underlying ambiguity as case 90."
+  }
+}

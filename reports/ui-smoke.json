@@ -1,0 +1,12 @@
+{
+  "question": "How many heads of the departments are older than 56?",
+  "db_id": "department_management",
+  "generated_sql": "SELECT COUNT(head_ID) FROM head WHERE age > 56",
+  "rows": [
+    [
+      5
+    ]
+  ],
+  "status": "passed",
+  "trained_adapter_used": false
+}

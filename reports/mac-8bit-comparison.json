@@ -1,0 +1,23 @@
+{
+  "base": {
+    "count": 100,
+    "correct": 51,
+    "accuracy": 0.51,
+    "gold_errors": 0,
+    "prediction_errors": 24,
+    "missing_columns": 24,
+    "wrong_rows": 25
+  },
+  "adapter": {
+    "count": 100,
+    "correct": 54,
+    "accuracy": 0.54,
+    "gold_errors": 0,
+    "prediction_errors": 17,
+    "missing_columns": 16,
+    "wrong_rows": 29
+  },
+  "fixed": 11,
+  "regressed": 8,
+  "databases": 18
+}
