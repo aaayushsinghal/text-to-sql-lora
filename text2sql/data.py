@@ -41,6 +41,17 @@ def database_path(db_id, raw=RAW):
     return path
 
 
+def sqlite_file(path):
+    """Accept a SQLite database chosen by the user."""
+    path = Path(path).expanduser().resolve()
+    if not path.is_file():
+        raise FileNotFoundError(f"No such file: {path}")
+    with path.open("rb") as file:
+        if file.read(16) != b"SQLite format 3\0":
+            raise ValueError("This is not a SQLite database file")
+    return path
+
+
 def split_by_database(rows, seed=42, fraction=0.15):
     if not 0 < fraction < 1:
         raise ValueError("fraction must be between 0 and 1")

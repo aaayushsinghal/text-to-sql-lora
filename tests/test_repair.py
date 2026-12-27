@@ -104,21 +104,22 @@ def test_compare_rejects_mixed_settings():
         compare({"variant": "identifiers"}, {"repair": True})
 
 
-def test_ui_repair_is_optional(monkeypatch):
-    from text2sql.ui import build_demo
+def test_ui_repair_is_optional(db, tmp_path, monkeypatch):
+    from text2sql import ui
 
+    monkeypatch.setattr(ui, "PROCESSED", tmp_path / "missing")
     model = Mock()
-    original = "SELECT first_name, last_name FROM Candidates"
+    original = "SELECT id, name FROM entries"
     model.predict.return_value = original
     monkeypatch.setattr(
         "text2sql.inference.load_predictor", lambda *args, **kwargs: model
     )
-    app = build_demo(mac=True)
+    app = ui.build_demo(mac=True)
     generate = next(f.fn for f in app.fns.values() if f.name == "generate")
     run = next(f.fn for f in app.fns.values() if f.name == "run")
-    args = ("student_assessment", "List candidate names", False)
+    args = (None, str(db[0]), "List entry names", False)
     assert generate(*args, False)[0] == original
     sql, message = generate(*args, True)
     assert "JOIN" in sql and "foreign-key join" in message
-    assert run(args[0], original)[1].startswith("Query rejected")
-    assert "rows returned" in run(args[0], sql)[1]
+    assert run(*args[:2], original)[1].startswith("Query rejected")
+    assert "rows returned" in run(*args[:2], sql)[1]

@@ -1,6 +1,6 @@
 # Text-to-SQL with LoRA
 
-Ask a question in plain English and get a SQL query you can review and run. The project fine-tunes a small open model, [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct), on the [Spider](https://github.com/taoyds/spider) dataset. Training and inference both run locally on an Apple Silicon Mac.
+Open your own SQLite database, ask a question in plain English, and get a SQL query you can review and run. The project fine-tunes a small open model, [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct), on the [Spider](https://github.com/taoyds/spider) dataset. Training and inference both run locally on an Apple Silicon Mac.
 
 ![The app turning a question into SQL and showing the result](docs/screenshot.png)
 
@@ -39,36 +39,44 @@ Full results: [original Qwen](reports/dev-base-mac.json) · [both adapters](repo
 
 ## Run it
 
-If the models are already in `models/`, double-click `run_mac.command` or run:
+You need an Apple Silicon Mac and Python 3.11–3.13. The trained adapter is included, so you do not need to train anything or download Spider.
 
-```bash
-./run_mac.command
-```
-
-The app opens at http://127.0.0.1:7860.
-
-### First-time setup
-
-You need an Apple Silicon Mac and Python 3.11–3.13. The dataset and model files are too large for this repository.
-
-1. Download [Spider](https://yale-lily.github.io/spider) and place its contents in `data/raw/spider/`, including the `database/` folder.
-2. Install the packages and prepare the data:
+1. Install the packages:
 
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements-mac.txt
-   python -m text2sql.cli prepare
    ```
 
-3. Download the base model (about 3 GB), then train the adapter:
+2. Download the base model once (about 3 GB):
 
    ```bash
    python -c "from huggingface_hub import snapshot_download; from text2sql import MODEL_ID, MODEL_REVISION; snapshot_download(MODEL_ID, revision=MODEL_REVISION, allow_patterns=['*.json','*.txt','model.safetensors'])"
-   python -m text2sql.train_mac
    ```
 
+3. Double-click `run_mac.command`, or run `./run_mac.command`. The app opens at http://127.0.0.1:7860. The first question takes longer because the model is converted to 8-bit.
+
+### Use your own database
+
+Drop a `.sqlite`, `.sqlite3`, `.db` or `.db3` file into the app. It is opened read-only and stays on your computer. The same works from the terminal:
+
+```bash
+python -m text2sql.cli infer --mac --repair --adapter models/mac-8bit-pilot --db path/to/my.db --question "How many orders are there?"
+```
+
+### Train it yourself
+
+Download [Spider](https://yale-lily.github.io/spider), place its contents in `data/raw/spider/` (including the `database/` folder), then run:
+
+```bash
+python -m text2sql.cli prepare
+python -m text2sql.train_mac --output models/my-adapter
+```
+
 ### Tests and evaluation
+
+The tests run without Spider. The evaluation needs it.
 
 ```bash
 python -m pytest -q
@@ -81,6 +89,7 @@ python -m text2sql.cli evaluate --mac --repair --adapter models/mac-8bit-pilot -
 |---|---|
 | `text2sql/` | The application: data preparation, prompts, training, inference, repairs, safe execution and UI |
 | `scripts/` | Evaluation and comparison scripts |
+| `models/mac-8bit-pilot/` | The trained adapter used in the app |
 | `tests/` | Automated tests |
 | `reports/` | Saved predictions and results |
 | `src/` | Early SQLite and dataset practice scripts |
@@ -91,5 +100,14 @@ python -m text2sql.cli evaluate --mac --repair --adapter models/mac-8bit-pilot -
 
 - About one answer in three is wrong, and a wrong query can still run without an error. Always review the SQL.
 - Questions that need several joins, nested queries or "does not have" logic are the hardest.
-- The app only lists the Spider databases.
+- All scores come from Spider databases. Accuracy on your own database may be lower.
+- The question and table structure must fit in 4,096 tokens, so very large databases may not work.
+- The included adapter runs only on Apple Silicon Macs.
 - Accuracy is measured on one copy of each database, so some matches may be luck. These are not official Spider leaderboard scores.
+
+## Licence and credits
+
+- **Code:** [MIT](LICENSE).
+- **Spider dataset:** by Tao Yu et al., [paper](https://arxiv.org/abs/1809.08887), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Trained adapter and `reports/`:** CC BY-SA 4.0, the same as Spider. The adapter was trained on Spider. The reports contain Spider questions and reference queries, with model answers and scores added.
+- **Base model:** [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct) by the Qwen team, Apache 2.0. It is downloaded separately.

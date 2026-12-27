@@ -1,4 +1,5 @@
 import sqlite3
+from unittest.mock import Mock
 
 import pytest
 
@@ -152,19 +153,33 @@ def test_real_template_and_mask():
     assert training_example(tokenizer, row, {}, 2) is None
 
 
-def test_ui_read_and_rejection():
-    from text2sql.ui import build_demo
+def test_ui_read_and_rejection(db, tmp_path, monkeypatch):
+    from text2sql import ui
 
-    app = build_demo()
+    monkeypatch.setattr(ui, "PROCESSED", tmp_path / "missing")
+    app = ui.build_demo()
     run = next(f.fn for f in app.fns.values() if f.name == "run")
-    table, status = run(
-        "department_management", "SELECT count(*) FROM head WHERE age > 56"
-    )
+    before = db.read_bytes()
+    table, status = run(None, str(db), "SELECT count(*) FROM orders WHERE amount > 5")
     assert status == "1 rows returned."
-    assert table.value["data"] == [[5]]
-    table, status = run("department_management", "DROP TABLE head")
+    assert table.value["data"] == [[3]]
+    table, status = run(None, str(db), "DROP TABLE orders")
     assert status.startswith("Query rejected:")
     assert table.value["data"] == []
+    assert db.read_bytes() == before
+    assert "Open a SQLite file first" in run(None, None, "SELECT 1")[1]
+
+
+def test_own_file_must_be_sqlite(db, tmp_path):
+    from text2sql.data import sqlite_file
+
+    assert sqlite_file(db) == db.resolve()
+    fake = tmp_path / "notes.db"
+    fake.write_text("hello")
+    with pytest.raises(ValueError, match="not a SQLite"):
+        sqlite_file(fake)
+    with pytest.raises(FileNotFoundError):
+        sqlite_file(tmp_path / "missing.db")
 
 
 def test_adapter_loading_path(tmp_path, monkeypatch):
@@ -195,6 +210,7 @@ def test_adapter_loading_path(tmp_path, monkeypatch):
         "from_pretrained",
         lambda *a, **k: copy.deepcopy(base),
     )
+    monkeypatch.setattr("text2sql.inference.load_tokenizer", lambda *a: Mock())
     loaded = Predictor(str(tmp_path / "adapter"))
     assert loaded.metadata["adapter"] == str(tmp_path / "adapter")
     assert not any(p.requires_grad for p in loaded.model.parameters())

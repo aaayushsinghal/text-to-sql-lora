@@ -15,7 +15,9 @@ def main():
         "--split", choices=["train", "validation", "dev"], default="validation"
     )
     infer = sub.add_parser("infer")
-    infer.add_argument("--db", required=True)
+    infer.add_argument(
+        "--db", required=True, help="Spider database name or path to a SQLite file"
+    )
     infer.add_argument("--question", required=True)
     infer.add_argument("--adapter")
     infer.add_argument("--prune", action="store_true")
@@ -47,14 +49,16 @@ def main():
 
         print(json.dumps(prepare()["counts"], indent=2))
         return
-    from .data import verify_prepared
-
-    verify_prepared()
     if args.command == "ui":
         from .ui import launch
 
         launch(args.adapter, args.port, args.mac)
         return
+    from .data import sqlite_file, verify_prepared
+
+    own_file = args.command == "infer" and Path(args.db).expanduser().is_file()
+    if not own_file:
+        verify_prepared()
     if args.command == "audit":
         from .evaluate import evaluate
 
@@ -69,7 +73,7 @@ def main():
     from .schema import extract_schema
 
     if args.command == "infer":
-        path = database_path(args.db)
+        path = sqlite_file(args.db) if own_file else database_path(args.db)
         model = load_predictor(args.adapter, args.quantize, args.mac)
         schema = extract_schema(path)
         sql = model.predict(args.question, schema, args.prune)

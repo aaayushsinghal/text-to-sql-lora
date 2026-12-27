@@ -1,10 +1,20 @@
 """Generation and scoring should keep the first attempt fixed for both variants."""
 
+import sqlite3
 from unittest.mock import Mock
 
 import pytest
 
 from scripts import stage15_run as runner
+
+
+@pytest.fixture
+def raw(tmp_path, monkeypatch):
+    """Stand-in for Spider so scoring works on a fresh copy."""
+    path = tmp_path / "database/student_assessment/student_assessment.sqlite"
+    path.parent.mkdir(parents=True)
+    sqlite3.connect(path).executescript("CREATE TABLE t(name TEXT);")
+    monkeypatch.setattr(runner, "RAW", tmp_path)
 
 
 def test_one_first_attempt_and_no_reference(monkeypatch):
@@ -24,7 +34,7 @@ def test_one_first_attempt_and_no_reference(monkeypatch):
     }
 
 
-def test_failure_stays_in_denominator():
+def test_failure_stays_in_denominator(raw):
     model = Mock()
     model.predict.side_effect = ValueError("context")
     outputs = [{"id": 1, **runner.generate(model, "query", {}, "db")}]
@@ -43,7 +53,7 @@ def test_failure_stays_in_denominator():
         assert scores["generation_errors"] == [{"id": 1, "error": "context"}]
 
 
-def test_raw_and_assisted_align():
+def test_raw_and_assisted_align(raw):
     rows = [
         {
             "id": 3,
