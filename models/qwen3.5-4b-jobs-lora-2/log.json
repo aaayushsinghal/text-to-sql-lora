@@ -1,0 +1,83 @@
+[
+ {
+  "update": 100,
+  "train_loss": 0.1997,
+  "valid_loss": {
+   "jobs": 0.1049,
+   "other_databases": 0.4441
+  },
+  "minutes": 8.3
+ },
+ {
+  "update": 200,
+  "train_loss": 0.1748,
+  "valid_loss": {
+   "jobs": 0.0687,
+   "other_databases": 0.4885
+  },
+  "minutes": 58.4
+ },
+ {
+  "update": 300,
+  "train_loss": 0.1407,
+  "valid_loss": {
+   "jobs": 0.0344,
+   "other_databases": 0.4558
+  },
+  "minutes": 66.0
+ },
+ {
+  "update": 400,
+  "train_loss": 0.1303,
+  "valid_loss": {
+   "jobs": 0.0215,
+   "other_databases": 0.3312
+  },
+  "minutes": 73.0
+ },
+ {
+  "update": 500,
+  "train_loss": 0.1136,
+  "valid_loss": {
+   "jobs": 0.0214,
+   "other_databases": 0.3932
+  },
+  "minutes": 80.4
+ },
+ {
+  "update": 600,
+  "train_loss": 0.0983,
+  "valid_loss": {
+   "jobs": 0.0139,
+   "other_databases": 0.3707
+  },
+  "minutes": 88.9
+ },
+ {
+  "update": 700,
+  "train_loss": 0.0848,
+  "valid_loss": {
+   "jobs": 0.0119,
+   "other_databases": 0.3782
+  },
+  "minutes": 96.5
+ },
+ {
+  "update": 800,
+  "train_loss": 0.1192,
+  "valid_loss": {
+   "jobs": 0.0116,
+   "other_databases": 0.3413
+  },
+  "minutes": 104.1
+ },
+ {
+  "update": 871,
+  "train_loss": 0.1048,
+  "valid_loss": {
+   "jobs": 0.0108,
+   "other_databases": 0.3466
+  },
+  "minutes": 109.6
+ }
+]

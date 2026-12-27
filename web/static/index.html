@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Ask your database in plain words. See the SQL and the real result.">
+<title>AskQL</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/" data-go>Ask<span>QL</span></a>
+  <nav aria-label="Main">
+    <a href="/ask" data-go>Ask</a>
+    <a href="/dashboard" data-go>Dashboard</a>
+    <a href="/data" data-go>Data</a>
+  </nav>
+  <button class="source" id="source" type="button" aria-haspopup="dialog"><i class="dot" id="dot"></i><span id="source-name">Connecting</span></button>
+</header>
+<main id="main" tabindex="-1"></main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript>AskQL needs JavaScript to run.</noscript>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

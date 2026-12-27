@@ -11,3 +11,8 @@ models/mac-8bit-pilot/progress.json
 artifacts/
 *.zip
 .DS_Store
+.env
+.venv*/
+!models/qwen3.5-4b-jobs-lora-2/
+models/qwen3.5-4b-jobs-lora-2/step-*.safetensors
+models/qwen3.5-4b-jobs-lora-2/optimizer.safetensors

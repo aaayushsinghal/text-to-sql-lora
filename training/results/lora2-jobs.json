@@ -1,0 +1,490 @@
+{
+ "summary": {
+  "all": "57/60",
+  "easy": "14/15",
+  "medium": "25/25",
+  "hard": "18/20"
+ },
+ "answers": [
+  {
+   "level": "easy",
+   "question": "Show me everything in the jobs table",
+   "correct": true,
+   "model_sql": "SELECT * FROM jobs",
+   "correct_sql": "SELECT * FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many jobs are located in Germany?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Germany'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Germany'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "List the different job portals",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT job_portal FROM jobs",
+   "correct_sql": "SELECT DISTINCT job_portal FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "Give me the job title and company for openings in Nepal that need a PhD",
+   "correct": true,
+   "model_sql": "SELECT job_title, company FROM jobs WHERE country = 'Nepal' AND qualification = 'PhD'",
+   "correct_sql": "SELECT job_title, company FROM jobs WHERE country = 'Nepal' AND qualification = 'PhD'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many internships are for women only?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE work_type = 'Intern' AND gender_preference = 'Female'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE work_type = 'Intern' AND gender_preference = 'Female'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "What is the biggest company size in the data?",
+   "correct": true,
+   "model_sql": "SELECT MAX(company_size) FROM jobs",
+   "correct_sql": "SELECT MAX(company_size) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "Which sectors are there?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT sector FROM jobs",
+   "correct_sql": "SELECT DISTINCT sector FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many listings were posted on 15 August 2022?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date = '2022-08-15'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date = '2022-08-15'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many contract jobs are in Canada or Mexico?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country IN ('Canada', 'Mexico') AND work_type = 'Contract'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE work_type = 'Contract' AND country IN ('Canada', 'Mexico')",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many jobs offer tuition reimbursement?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE benefits LIKE '%Tuition Reimbursement%'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE benefits LIKE '%Tuition Reimbursement%'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "What are the earliest and latest posting dates?",
+   "correct": true,
+   "model_sql": "SELECT MIN(posting_date) AS earliest_date, MAX(posting_date) AS latest_date FROM jobs",
+   "correct_sql": "SELECT MIN(posting_date), MAX(posting_date) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "What is the highest maximum salary offered in Japan?",
+   "correct": true,
+   "model_sql": "SELECT MAX(salary_max) FROM jobs WHERE country = 'Japan'",
+   "correct_sql": "SELECT MAX(salary_max) FROM jobs WHERE country = 'Japan'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many jobs are on LinkedIn?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE job_portal = 'LinkedIn'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE job_portal = 'LinkedIn'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many different roles exist under the Software Engineer title?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(DISTINCT role) FROM jobs WHERE job_title = 'Software Engineer'",
+   "correct_sql": "SELECT COUNT(DISTINCT role) FROM jobs WHERE job_title = 'Software Engineer'",
+   "error": ""
+  },
+  {
+   "level": "easy",
+   "question": "How many companies have their head office in Texas?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE company_state = 'Texas'",
+   "correct_sql": "SELECT COUNT(DISTINCT company) FROM jobs WHERE company_state = 'Texas'",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What is the average salary of full-time jobs in India?",
+   "correct": true,
+   "model_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE country = 'India' AND work_type = 'Full-Time'",
+   "correct_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE work_type = 'Full-Time' AND country = 'India'",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which 5 companies have the most job listings?",
+   "correct": true,
+   "model_sql": "SELECT company FROM jobs GROUP BY company ORDER BY COUNT(*) DESC LIMIT 5",
+   "correct_sql": "SELECT company FROM jobs GROUP BY company ORDER BY COUNT(*) DESC, company LIMIT 5",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which country has the fewest jobs?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs GROUP BY country ORDER BY COUNT(*) LIMIT 1",
+   "correct_sql": "SELECT country FROM jobs GROUP BY country ORDER BY COUNT(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Show the average salary for every work type",
+   "correct": true,
+   "model_sql": "SELECT work_type, AVG((salary_min + salary_max) / 2.0) FROM jobs GROUP BY work_type",
+   "correct_sql": "SELECT work_type, AVG((salary_min + salary_max) / 2.0) FROM jobs GROUP BY work_type",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "How many jobs were posted in each year?",
+   "correct": true,
+   "model_sql": "SELECT substr(posting_date, 1, 4), COUNT(*) FROM jobs GROUP BY 1",
+   "correct_sql": "SELECT substr(posting_date, 1, 4), COUNT(*) FROM jobs GROUP BY 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which qualification do Data Analyst jobs ask for most often?",
+   "correct": true,
+   "model_sql": "SELECT qualification FROM jobs WHERE job_title = 'Data Analyst' GROUP BY qualification ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT qualification FROM jobs WHERE job_title = 'Data Analyst' GROUP BY qualification ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which job titles have more than 25000 listings?",
+   "correct": true,
+   "model_sql": "SELECT job_title FROM jobs GROUP BY job_title HAVING COUNT(*) > 25000",
+   "correct_sql": "SELECT job_title FROM jobs GROUP BY job_title HAVING COUNT(*) > 25000",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "I have 3 years of experience. How many jobs match that?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE min_experience <= 3 AND max_experience >= 3",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE min_experience <= 3 AND max_experience >= 3",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What percentage of all jobs are part-time?",
+   "correct": true,
+   "model_sql": "SELECT 100.0 * SUM(work_type = 'Part-Time') / COUNT(*) FROM jobs",
+   "correct_sql": "SELECT 100.0 * SUM(work_type = 'Part-Time') / COUNT(*) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "How many jobs were posted from March to May 2022?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date >= '2022-03-01' AND posting_date < '2022-06-01'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date BETWEEN '2022-03-01' AND '2022-05-31'",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which 3 cities have the most internships?",
+   "correct": true,
+   "model_sql": "SELECT city FROM jobs WHERE work_type = 'Intern' GROUP BY city ORDER BY COUNT(*) DESC LIMIT 3",
+   "correct_sql": "SELECT city FROM jobs WHERE work_type = 'Intern' GROUP BY city ORDER BY COUNT(*) DESC LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "On average, how many listings does a company have?",
+   "correct": true,
+   "model_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM jobs GROUP BY company)",
+   "correct_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM jobs GROUP BY company)",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What is the average gap between the maximum and minimum salary?",
+   "correct": true,
+   "model_sql": "SELECT AVG(salary_max - salary_min) FROM jobs",
+   "correct_sql": "SELECT AVG(salary_max - salary_min) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "How many jobs in Australia are open to both men and women?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Australia' AND gender_preference = 'Both'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Australia' AND gender_preference = 'Both'",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which CEO has the most listings? Leave out unknown CEOs.",
+   "correct": true,
+   "model_sql": "SELECT company_ceo FROM jobs WHERE company_ceo != 'Unknown' GROUP BY company_ceo ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT company_ceo FROM jobs WHERE company_ceo != 'Unknown' GROUP BY company_ceo ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which month of 2022 had the fewest postings?",
+   "correct": true,
+   "model_sql": "SELECT substr(posting_date, 1, 7) FROM jobs WHERE posting_date LIKE '2022%' GROUP BY 1 ORDER BY COUNT(*) LIMIT 1",
+   "correct_sql": "SELECT substr(posting_date, 1, 7) FROM jobs WHERE posting_date LIKE '2022%' GROUP BY 1 ORDER BY COUNT(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "How many jobs have no known company ticker?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE company_ticker = 'Unknown'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE company_ticker = 'Unknown'",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "In the Technology sector, how many jobs are there for each gender preference?",
+   "correct": true,
+   "model_sql": "SELECT gender_preference, COUNT(*) FROM jobs WHERE sector = 'Technology' GROUP BY gender_preference",
+   "correct_sql": "SELECT gender_preference, COUNT(*) FROM jobs WHERE sector = 'Technology' GROUP BY gender_preference",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "How many sectors have fewer than 5000 jobs?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT sector FROM jobs GROUP BY sector HAVING COUNT(*) < 5000)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT sector FROM jobs GROUP BY sector HAVING COUNT(*) < 5000)",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which industry pays the best on average?",
+   "correct": true,
+   "model_sql": "SELECT industry FROM jobs GROUP BY industry ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1",
+   "correct_sql": "SELECT industry FROM jobs GROUP BY industry ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which sector has the most companies?",
+   "correct": true,
+   "model_sql": "SELECT sector FROM jobs GROUP BY sector ORDER BY COUNT(DISTINCT company) DESC LIMIT 1",
+   "correct_sql": "SELECT sector FROM jobs GROUP BY sector ORDER BY COUNT(DISTINCT company) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What is the third most common job title in Brazil?",
+   "correct": true,
+   "model_sql": "SELECT job_title FROM jobs WHERE country = 'Brazil' GROUP BY job_title ORDER BY COUNT(*) DESC LIMIT 1 OFFSET 2",
+   "correct_sql": "SELECT job_title FROM jobs WHERE country = 'Brazil' GROUP BY job_title ORDER BY COUNT(*) DESC LIMIT 1 OFFSET 2",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What is the second highest paying job title by average salary?",
+   "correct": true,
+   "model_sql": "SELECT job_title FROM jobs GROUP BY job_title ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1 OFFSET 1",
+   "correct_sql": "SELECT job_title FROM jobs GROUP BY job_title ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1 OFFSET 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "Which state is home to the most company head offices, ignoring unknown states?",
+   "correct": true,
+   "model_sql": "SELECT company_state FROM jobs WHERE company_state != 'Unknown' GROUP BY company_state ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT company_state FROM jobs WHERE company_state != 'Unknown' GROUP BY company_state ORDER BY COUNT(DISTINCT company) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "medium",
+   "question": "What percentage of Healthcare sector jobs need an MBA?",
+   "correct": true,
+   "model_sql": "SELECT 100.0 * SUM(qualification = 'MBA') / COUNT(*) FROM jobs WHERE sector = 'Healthcare'",
+   "correct_sql": "SELECT 100.0 * SUM(qualification = 'MBA') / COUNT(*) FROM jobs WHERE sector = 'Healthcare'",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many companies have never posted a PhD internship in India?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs EXCEPT SELECT company FROM jobs WHERE job_title = 'PhD' AND country = 'India' AND work_type = 'Intern')",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs EXCEPT SELECT company FROM jobs WHERE country = 'India' AND qualification = 'PhD' AND work_type = 'Intern')",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many countries have an average salary above the overall average salary?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT country FROM jobs GROUP BY country HAVING AVG((salary_min + salary_max) / 2.0) > (SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs))",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT country FROM jobs GROUP BY country HAVING AVG((salary_min + salary_max) / 2.0) > (SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs))",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "What is the most common job title in each work type?",
+   "correct": true,
+   "model_sql": "SELECT work_type, job_title FROM (SELECT work_type, job_title, ROW_NUMBER() OVER (PARTITION BY work_type ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY work_type, job_title) WHERE r = 1",
+   "correct_sql": "SELECT work_type, job_title FROM (SELECT work_type, job_title, ROW_NUMBER() OVER (PARTITION BY work_type ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY work_type, job_title) WHERE r = 1",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "For each qualification, which country has the most jobs?",
+   "correct": true,
+   "model_sql": "SELECT qualification, country FROM (SELECT qualification, country, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY qualification, country) WHERE r = 1",
+   "correct_sql": "SELECT qualification, country FROM (SELECT qualification, country, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY qualification, country) WHERE r = 1",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "Which companies were in the top 100 by listings in both 2022 and 2023?",
+   "correct": false,
+   "model_sql": "SELECT company FROM jobs WHERE posting_date LIKE '2022%' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 100 INTERSECT SELECT company FROM jobs WHERE posting_date LIKE '2023%' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 100",
+   "correct_sql": "SELECT company FROM (SELECT company FROM jobs WHERE posting_date LIKE '2022%' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 100) INTERSECT SELECT company FROM (SELECT company FROM jobs WHERE posting_date LIKE '2023%' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 100)",
+   "error": "ORDER BY clause should come after INTERSECT not before"
+  },
+  {
+   "level": "hard",
+   "question": "How many jobs pay more than the average salary in their own country?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs JOIN (SELECT country AS g, AVG((salary_min + salary_max) / 2.0) AS average FROM jobs GROUP BY country) ON country = g WHERE (salary_min + salary_max) / 2.0 > average",
+   "correct_sql": "SELECT COUNT(*) FROM jobs j JOIN (SELECT country, AVG((salary_min + salary_max) / 2.0) AS a FROM jobs GROUP BY country) c ON j.country = c.country WHERE (j.salary_min + j.salary_max) / 2.0 > c.a",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "Which job portals had more listings in 2022 than in 2023?",
+   "correct": true,
+   "model_sql": "SELECT job_portal FROM jobs WHERE posting_date LIKE '2022%' GROUP BY job_portal HAVING COUNT(*) > (SELECT COUNT(*) FROM jobs WHERE posting_date LIKE '2023%' GROUP BY job_portal)",
+   "correct_sql": "SELECT job_portal FROM jobs GROUP BY job_portal HAVING SUM(posting_date LIKE '2022%') > SUM(posting_date LIKE '2023%')",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "What is the difference between the number of male-only and female-only jobs?",
+   "correct": true,
+   "model_sql": "SELECT SUM(gender_preference = 'Male') - SUM(gender_preference = 'Female') FROM jobs",
+   "correct_sql": "SELECT SUM(gender_preference = 'Male') - SUM(gender_preference = 'Female') FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many companies posted every work type in Iceland?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE country = 'Iceland' GROUP BY company HAVING COUNT(DISTINCT work_type) = 5)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE country = 'Iceland' GROUP BY company HAVING COUNT(DISTINCT work_type) = 5)",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "What is the average salary across the jobs of the 10 companies with the most listings?",
+   "correct": true,
+   "model_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE company IN (SELECT company FROM jobs GROUP BY company ORDER BY COUNT(*) DESC LIMIT 10)",
+   "correct_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE company IN (SELECT company FROM jobs GROUP BY company ORDER BY COUNT(*) DESC LIMIT 10)",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many companies hire a Data Scientist in France but not in Germany?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Data Scientist' AND country = 'France' EXCEPT SELECT company FROM jobs WHERE job_title = 'Data Scientist' AND country = 'Germany')",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Data Scientist' AND country = 'France' EXCEPT SELECT company FROM jobs WHERE job_title = 'Data Scientist' AND country = 'Germany')",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many companies hire a Web Developer in both Spain and Portugal?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Web Developer' AND country = 'Spain' INTERSECT SELECT company FROM jobs WHERE job_title = 'Web Developer' AND country = 'Portugal')",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Web Developer' AND country = 'Spain' INTERSECT SELECT company FROM jobs WHERE job_title = 'Web Developer' AND country = 'Portugal')",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "By how much did the number of postings change from January 2022 to January 2023?",
+   "correct": true,
+   "model_sql": "SELECT SUM(posting_date LIKE '2023-01%') - SUM(posting_date LIKE '2022-01%') FROM jobs",
+   "correct_sql": "SELECT SUM(posting_date LIKE '2023-01%') - SUM(posting_date LIKE '2022-01%') FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "Which month had the biggest rise in postings compared with the month before?",
+   "correct": true,
+   "model_sql": "SELECT month FROM (SELECT month, n - LAG(n) OVER (ORDER BY month) AS change FROM (SELECT substr(posting_date, 1, 7) AS month, COUNT(*) AS n FROM jobs GROUP BY 1)) WHERE change IS NOT NULL ORDER BY change DESC LIMIT 1",
+   "correct_sql": "SELECT m FROM (SELECT m, n - LAG(n) OVER (ORDER BY m) AS d FROM (SELECT substr(posting_date, 1, 7) AS m, COUNT(*) AS n FROM jobs GROUP BY 1)) ORDER BY d DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many cities have more jobs than New Delhi?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT city FROM jobs GROUP BY city HAVING COUNT(*) > (SELECT COUNT(*) FROM jobs WHERE city = 'New Delhi'))",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT city FROM jobs GROUP BY city HAVING COUNT(*) > (SELECT COUNT(*) FROM jobs WHERE city = 'New Delhi'))",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "What is the average salary in the country with the most jobs?",
+   "correct": true,
+   "model_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE country = (SELECT country FROM jobs GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1)",
+   "correct_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE country = (SELECT country FROM jobs GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1)",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "How many companies have more than 1850 listings but an average salary below the overall average?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs GROUP BY company HAVING COUNT(*) > 1850 AND AVG((salary_min + salary_max) / 2.0) < (SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs))",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs GROUP BY company HAVING COUNT(*) > 1850 AND AVG((salary_min + salary_max) / 2.0) < (SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs))",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "For each work type, what percentage of its jobs are in India?",
+   "correct": true,
+   "model_sql": "SELECT work_type, 100.0 * SUM(country = 'India') / COUNT(*) FROM jobs GROUP BY work_type",
+   "correct_sql": "SELECT work_type, 100.0 * SUM(country = 'India') / COUNT(*) FROM jobs GROUP BY work_type",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "What percentage of Data Scientist jobs mention machine learning in the skills?",
+   "correct": true,
+   "model_sql": "SELECT 100.0 * SUM(skills LIKE '%machine learning%') / COUNT(*) FROM jobs WHERE job_title = 'Data Scientist'",
+   "correct_sql": "SELECT 100.0 * SUM(skills LIKE '%machine learning%') / COUNT(*) FROM jobs WHERE job_title = 'Data Scientist'",
+   "error": ""
+  },
+  {
+   "level": "hard",
+   "question": "Which sectors have a higher average company size than the Retail sector?",
+   "correct": true,
+   "model_sql": "SELECT sector FROM jobs GROUP BY sector HAVING AVG(company_size) > (SELECT AVG(company_size) FROM jobs WHERE sector = 'Retail')",
+   "correct_sql": "SELECT sector FROM jobs GROUP BY sector HAVING AVG(company_size) > (SELECT AVG(company_size) FROM jobs WHERE sector = 'Retail')",
+   "error": ""
+  }
+ ]
+}

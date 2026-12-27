@@ -1,0 +1,1208 @@
+{
+ "summary": {
+  "all": "111/150",
+  "spider-valid": "111/150"
+ },
+ "answers": [
+  {
+   "level": "spider-valid",
+   "question": "What are the details of all organizations that are described as Sponsors and sort the results in ascending order?",
+   "correct": false,
+   "model_sql": "SELECT organisation_details FROM Organisations WHERE organisation_type = 'Sponsors' ORDER BY organisation_details ASC",
+   "correct_sql": "SELECT organisation_details FROM Organisations AS T1 JOIN organisation_Types AS T2 ON T1.organisation_type = T2.organisation_type WHERE T2.organisation_type_description = 'Sponsor' ORDER BY organisation_details",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What campuses opened between 1935 and 1939?",
+   "correct": true,
+   "model_sql": "SELECT Campus FROM Campuses WHERE YEAR BETWEEN 1935 AND 1939",
+   "correct_sql": "SELECT campus FROM campuses WHERE YEAR >= 1935 AND YEAR <= 1939",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the names and total passengers for all train stations not in London.",
+   "correct": true,
+   "model_sql": "SELECT Name, Total_Passengers FROM station WHERE Location != 'London'",
+   "correct_sql": "SELECT name , total_passengers FROM station WHERE LOCATION != 'London'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "For every student who is registered for some course, how many courses are they registered for?",
+   "correct": true,
+   "model_sql": "SELECT student_id, COUNT(*) AS course_count FROM Student_Course_Registrations GROUP BY student_id",
+   "correct_sql": "SELECT T1.student_id , count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the number of rooms located on each block floor.",
+   "correct": true,
+   "model_sql": "SELECT BlockFloor, COUNT(*) AS room_count FROM Room GROUP BY BlockFloor",
+   "correct_sql": "SELECT count(*) , T1.blockfloor FROM BLOCK AS T1 JOIN room AS T2 ON T1.blockfloor = T2.blockfloor AND T1.blockcode = T2.blockcode GROUP BY T1.blockfloor",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the first names of all students that are not enrolled in courses?",
+   "correct": true,
+   "model_sql": "SELECT Fname FROM Student WHERE StuID NOT IN (SELECT StuID FROM Enrolled_in)",
+   "correct_sql": "SELECT Fname FROM STUDENT WHERE StuID NOT IN (SELECT StuID FROM ENROLLED_IN)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find all the campuses opened in 1958.",
+   "correct": true,
+   "model_sql": "SELECT Campus FROM Campuses WHERE Year = 1958",
+   "correct_sql": "SELECT campus FROM campuses WHERE YEAR = 1958",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of artist whose exhibitions draw over 200 attendees on average?",
+   "correct": true,
+   "model_sql": "SELECT a.Name FROM artist a JOIN exhibition e ON a.Artist_ID = e.Artist_ID JOIN exhibition_record er ON e.Exhibition_ID = er.Exhibition_ID GROUP BY a.Artist_ID, a.Name HAVING AVG(er.Attendance) > 200",
+   "correct_sql": "SELECT T3.name FROM exhibition_record AS T1 JOIN exhibition AS T2 ON T1.exhibition_id = T2.exhibition_id JOIN artist AS T3 ON T3.artist_id = T2.artist_id GROUP BY T3.artist_id HAVING avg(T1.attendance) > 200",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How old is the youngest winning pilot and what is their name?",
+   "correct": true,
+   "model_sql": "SELECT MIN(p.Age) AS Youngest_Age, p.Name FROM pilot p JOIN match m ON p.Pilot_Id = m.Winning_Pilot WHERE p.Age > 0",
+   "correct_sql": "SELECT t1.name , t1.age FROM pilot AS t1 JOIN MATCH AS t2 ON t1.pilot_id = t2.winning_pilot ORDER BY t1.age LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the name of the program that is broadcast most frequently.",
+   "correct": false,
+   "model_sql": "SELECT p.Name FROM broadcast b JOIN program p ON b.Program_ID = p.Program_ID GROUP BY p.Program_ID, p.Name ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT t1.name FROM program AS t1 JOIN broadcast AS t2 ON t1.program_id = t2.program_id GROUP BY t2.program_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the customer id and name corresponding to accounts with a checking balance less than the largest checking balance?",
+   "correct": true,
+   "model_sql": "SELECT a.custid, a.name FROM ACCOUNTS a JOIN CHECKING c ON a.custid = c.custid WHERE c.balance < (SELECT MAX(balance) FROM CHECKING)",
+   "correct_sql": "SELECT T1.custid , T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid WHERE T2.balance < (SELECT max(balance) FROM checking)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Who are the owners of the programs that broadcast both in the morning and at night?",
+   "correct": false,
+   "model_sql": "SELECT DISTINCT p.Owner FROM program p JOIN broadcast b1 ON p.Program_ID = b1.Program_ID JOIN broadcast b2 ON p.Program_ID = b2.Program_ID WHERE b1.Time_of_day = 'morning' AND b2.Time_of_day = 'night'",
+   "correct_sql": "SELECT t1.owner FROM program AS t1 JOIN broadcast AS t2 ON t1.program_id = t2.program_id WHERE t2.Time_of_day = \"Morning\" INTERSECT SELECT t1.owner FROM program AS t1 JOIN broadcast AS t2 ON t1.program_id = t2.program_id WHERE t2.Time_of_day = \"Night\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the countries that have mountains with height more than 5600 stories and mountains with height less than 5200.",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT m.Country FROM mountain m WHERE m.Height > 5600 INTERSECT SELECT DISTINCT m.Country FROM mountain m WHERE m.Height < 5200",
+   "correct_sql": "SELECT Country FROM mountain WHERE Height > 5600 INTERSECT SELECT Country FROM mountain WHERE Height < 5200",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are all the dates of enrollment and completion in record?",
+   "correct": true,
+   "model_sql": "SELECT date_of_enrolment, date_of_completion FROM Student_Course_Enrolment",
+   "correct_sql": "SELECT date_of_enrolment , date_of_completion FROM Student_Course_Enrolment",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of all genres in alphabetical order, combined with its ratings?",
+   "correct": true,
+   "model_sql": "SELECT g_name, rating FROM genre ORDER BY g_name ASC",
+   "correct_sql": "SELECT g_name , rating FROM genre ORDER BY g_name",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the number of aircraft?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM aircraft",
+   "correct_sql": "SELECT count(*) FROM aircraft",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many appointments are there?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Appointment",
+   "correct_sql": "SELECT count(*) FROM appointment",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many universities have a campus fee greater than the average?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM csu_fees WHERE CampusFee > (SELECT AVG(CampusFee) FROM csu_fees)",
+   "correct_sql": "SELECT count(*) FROM csu_fees WHERE campusfee > (SELECT avg(campusfee) FROM csu_fees)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the names of the artists who have produced English songs but have never received rating higher than 8.",
+   "correct": false,
+   "model_sql": "SELECT artist_name FROM artist WHERE artist_name IN (SELECT artist_name FROM song WHERE languages = 'English' AND rating <= 8) AND artist_name NOT IN (SELECT artist_name FROM song WHERE languages = 'English' AND rating > 8)",
+   "correct_sql": "SELECT DISTINCT artist_name FROM song WHERE languages = \"english\" EXCEPT SELECT DISTINCT artist_name FROM song WHERE rating > 8",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are names of patients who made an appointment?",
+   "correct": false,
+   "model_sql": "SELECT Name FROM Patient WHERE SSN IN (SELECT Patient FROM Appointment)",
+   "correct_sql": "SELECT name FROM appointment AS T1 JOIN patient AS T2 ON T1.patient = T2.ssn",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the average, maximum, and minimum number of floors for all buildings?",
+   "correct": true,
+   "model_sql": "SELECT AVG(Floors) AS average_floors, MAX(Floors) AS max_floors, MIN(Floors) AS min_floors FROM building",
+   "correct_sql": "SELECT avg(floors) , max(floors) , min(floors) FROM building",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the main indstries and total market value for each industry?",
+   "correct": true,
+   "model_sql": "SELECT Main_Industry, SUM(Market_Value) AS Total_Market_Value FROM company GROUP BY Main_Industry",
+   "correct_sql": "SELECT main_industry , sum(market_value) FROM company GROUP BY main_industry",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the first names and last names of male (sex is M) faculties who live in building NEB.",
+   "correct": true,
+   "model_sql": "SELECT Fname, Lname FROM Faculty WHERE Sex = 'M' AND Building = 'NEB'",
+   "correct_sql": "SELECT Fname , Lname FROM FACULTY WHERE sex = \"M\" AND Building = \"NEB\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Count the number of artists.",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM artist",
+   "correct_sql": "SELECT count(*) FROM artist",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the last names of female students, ordered by age descending?",
+   "correct": true,
+   "model_sql": "SELECT LName FROM Student WHERE Sex = 'F' ORDER BY Age DESC",
+   "correct_sql": "SELECT LName FROM STUDENT WHERE Sex = \"F\" ORDER BY Age DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many distinct courses are enrolled in by students?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(DISTINCT course_id) FROM Student_Course_Enrolment",
+   "correct_sql": "SELECT count(course_id) FROM Student_Course_Enrolment",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the personal names and family names of all the students in alphabetical order of family name.",
+   "correct": true,
+   "model_sql": "SELECT personal_name, family_name FROM Students ORDER BY family_name ASC",
+   "correct_sql": "SELECT personal_name , family_name FROM Students ORDER BY family_name",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the ids of the courses that are registered or attended by the student whose id is 121?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT course_id FROM Student_Course_Registrations WHERE student_id = 121 UNION SELECT DISTINCT course_id FROM Student_Course_Attendance WHERE student_id = 121",
+   "correct_sql": "SELECT course_id FROM student_course_registrations WHERE student_id = 121 UNION SELECT course_id FROM student_course_attendance WHERE student_id = 121",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of customers with checking balances lower than the average checking balance?",
+   "correct": true,
+   "model_sql": "SELECT name FROM ACCOUNTS WHERE custid IN (SELECT custid FROM CHECKING WHERE balance < (SELECT AVG(balance) FROM CHECKING))",
+   "correct_sql": "SELECT T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid WHERE T2.balance < (SELECT avg(balance) FROM checking)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many Patent outcomes are generated from all the projects?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Project_Outcomes WHERE outcome_code = 'Patent'",
+   "correct_sql": "SELECT count(*) FROM Project_outcomes WHERE outcome_code = 'Patent'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the name, origin and owner of each program.",
+   "correct": true,
+   "model_sql": "SELECT Name, Origin, Owner FROM program",
+   "correct_sql": "SELECT name , origin , OWNER FROM program",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show headquarters with at least two companies in the banking industry.",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT c.Headquarters FROM company c JOIN station_company sc ON c.Company_ID = sc.Company_ID JOIN gas_station g ON sc.Station_ID = g.Station_ID WHERE c.Main_Industry = 'Banking' GROUP BY c.Headquarters HAVING COUNT(c.Company_ID) >= 2",
+   "correct_sql": "SELECT headquarters FROM company WHERE main_industry = 'Banking' GROUP BY headquarters HAVING count(*) >= 2",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the average fee on a CSU campus in 1996",
+   "correct": true,
+   "model_sql": "SELECT AVG(CSF.CampusFee) FROM csu_fees CSF WHERE CSF.Year = 1996",
+   "correct_sql": "SELECT avg(campusfee) FROM csu_fees WHERE YEAR = 1996",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the id of the files that are available in the format of mp4 and a resolution smaller than 1000?",
+   "correct": false,
+   "model_sql": "SELECT f_id FROM files WHERE formats = 'mp4' AND resolution < 1000",
+   "correct_sql": "SELECT f_id FROM files WHERE formats = \"mp4\" INTERSECT SELECT f_id FROM song WHERE resolution < 1000",
+   "error": "no such column: resolution"
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many medications are prescribed for each brand?",
+   "correct": false,
+   "model_sql": "SELECT Medication.Brand, COUNT(*) AS medication_count FROM Medication GROUP BY Medication.Brand",
+   "correct_sql": "SELECT count(*) , T1.name FROM medication AS T1 JOIN prescribes AS T2 ON T1.code = T2.medication GROUP BY T1.brand",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What campus has the most degrees  conferrred over its entire existence?",
+   "correct": true,
+   "model_sql": "SELECT Campus FROM degrees GROUP BY Campus ORDER BY SUM(Degrees) DESC LIMIT 1",
+   "correct_sql": "SELECT campus FROM degrees GROUP BY campus ORDER BY sum(degrees) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List each birth place along with the number of people from there.",
+   "correct": true,
+   "model_sql": "SELECT people.Birth_Place, COUNT(*) AS People_Count FROM people GROUP BY people.Birth_Place",
+   "correct_sql": "SELECT Birth_Place , COUNT(*) FROM people GROUP BY Birth_Place",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Count the number of climbers.",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM climber",
+   "correct_sql": "SELECT count(*) FROM climber",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Return the name of the artist who has the latest join year.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM artist ORDER BY Year_Join DESC LIMIT 1",
+   "correct_sql": "SELECT name FROM artist ORDER BY year_join DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which courses are taught on days MTW?",
+   "correct": true,
+   "model_sql": "SELECT CName FROM Course WHERE Days = 'MTW'",
+   "correct_sql": "SELECT CName FROM COURSE WHERE Days = \"MTW\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the name of the course with the most registered students?",
+   "correct": true,
+   "model_sql": "SELECT c.course_name FROM Courses c JOIN Student_Course_Registrations scr ON c.course_id = scr.course_id GROUP BY c.course_id, c.course_name ORDER BY COUNT(scr.student_id) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.course_name FROM courses AS T1 JOIN student_course_registrations AS T2 ON T1.course_id = T2.course_Id GROUP BY T1.course_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the research staff details, and order in ascending order.",
+   "correct": true,
+   "model_sql": "SELECT staff_details FROM Research_Staff ORDER BY staff_details ASC",
+   "correct_sql": "SELECT staff_details FROM Research_Staff ORDER BY staff_details ASC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which project made the most number of outcomes? List the project details and the project id.",
+   "correct": true,
+   "model_sql": "SELECT project_details, project_id FROM Projects WHERE project_id = (SELECT project_id FROM Project_Outcomes GROUP BY project_id ORDER BY COUNT(*) DESC LIMIT 1)",
+   "correct_sql": "SELECT T1.project_details , T1.project_id FROM Projects AS T1 JOIN Project_outcomes AS T2 ON T1.project_id = T2.project_id GROUP BY T1.project_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many different types of rooms are there?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(DISTINCT RoomType) FROM Room",
+   "correct_sql": "SELECT count(DISTINCT roomtype) FROM room",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the three most costly procedures?",
+   "correct": false,
+   "model_sql": "SELECT Name FROM Procedures ORDER BY Cost DESC LIMIT 3",
+   "correct_sql": "SELECT name FROM procedures ORDER BY cost LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List all names of courses with 1 credit?",
+   "correct": true,
+   "model_sql": "SELECT CName FROM Course WHERE Credits = 1",
+   "correct_sql": "SELECT CName FROM COURSE WHERE Credits = 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the name of pilots aged 25 or older?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM pilot WHERE Age >= 25",
+   "correct_sql": "SELECT Name FROM pilot WHERE Age >= 25",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many students have personal names that contain the word \"son\"?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Students WHERE personal_name LIKE '%son%'",
+   "correct_sql": "SELECT COUNT(*) FROM Students WHERE personal_name LIKE \"%son%\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the name of the nurse has the most appointments?",
+   "correct": true,
+   "model_sql": "SELECT n.Name FROM Appointment a JOIN Nurse n ON a.PrepNurse = n.EmployeeID GROUP BY n.EmployeeID, n.Name ORDER BY COUNT(a.AppointmentID) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.name FROM nurse AS T1 JOIN appointment AS T2 ON T1.employeeid = T2.prepnurse GROUP BY T1.employeeid ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the organisation ids and details of the organisations which are involved in",
+   "correct": false,
+   "model_sql": "SELECT o.organisation_id, o.organisation_details FROM Organisations o JOIN Projects p ON o.organisation_id = p.organisation_id WHERE p.project_id IS NOT NULL",
+   "correct_sql": "SELECT T2.organisation_id , T2.organisation_details FROM Grants AS T1 JOIN Organisations AS T2 ON T1.organisation_id = T2.organisation_id GROUP BY T2.organisation_id HAVING sum(T1.grant_amount) > 6000",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which document type is described with the prefix 'Initial'?",
+   "correct": false,
+   "model_sql": "SELECT document_description FROM Document_Types WHERE document_description LIKE 'Initial%'",
+   "correct_sql": "SELECT document_type_code FROM Document_Types WHERE document_description LIKE 'Initial%'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which projects have no outcome? List the project details.",
+   "correct": true,
+   "model_sql": "SELECT project_details FROM Projects WHERE project_id NOT IN (SELECT project_id FROM Project_Outcomes)",
+   "correct_sql": "SELECT project_details FROM Projects WHERE project_id NOT IN ( SELECT project_id FROM Project_outcomes )",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What campus had more than 400 total enrollment but more than 200 full time enrollment in year 1956?",
+   "correct": false,
+   "model_sql": "SELECT Campus FROM enrollments WHERE Year = 1956 AND TotalEnrollment_AY > 400 AND FTE_AY > 200",
+   "correct_sql": "SELECT T1.campus FROM campuses AS t1 JOIN enrollments AS t2 ON t1.id = t2.campus WHERE t2.year = 1956 AND totalenrollment_ay > 400 AND FTE_AY > 200",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the number of patients' prescriptions physician John Dorian made.",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Prescribes WHERE Physician = (SELECT EmployeeID FROM Physician WHERE Name = 'John Dorian')",
+   "correct_sql": "SELECT count(T1.SSN) FROM patient AS T1 JOIN prescribes AS T2 ON T1.SSN = T2.patient JOIN physician AS T3 ON T2.physician = T3.employeeid WHERE T3.name = \"John Dorian\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many undergraduates are there at San Jose State",
+   "correct": false,
+   "model_sql": "SELECT SUM(undergraduate) FROM discipline_enrollments WHERE campus = (SELECT id FROM campuses WHERE campus = 'San Jose State')",
+   "correct_sql": "SELECT sum(t1.undergraduate) FROM discipline_enrollments AS t1 JOIN campuses AS t2 ON t1.campus = t2.id WHERE t1.year = 2004 AND t2.campus = \"San Jose State University\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of the courses that have exactly 1 student enrollment?",
+   "correct": true,
+   "model_sql": "SELECT course_name FROM Courses WHERE course_id IN (SELECT course_id FROM Student_Course_Enrolment GROUP BY course_id HAVING COUNT(*) = 1)",
+   "correct_sql": "SELECT T1.course_name FROM Courses AS T1 JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name HAVING COUNT(*) = 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which months have more than 2 happy hours?",
+   "correct": true,
+   "model_sql": "SELECT Month FROM happy_hour GROUP BY Month HAVING COUNT(*) > 2",
+   "correct_sql": "SELECT MONTH FROM happy_hour GROUP BY MONTH HAVING count(*) > 2",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many buildings are there?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM building",
+   "correct_sql": "SELECT count(*) FROM building",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of the songs that are modern or sung in English?",
+   "correct": false,
+   "model_sql": "SELECT song_name FROM song WHERE releasedate >= '2000-01-01' OR languages = 'English'",
+   "correct_sql": "SELECT song_name FROM song WHERE genre_is = \"modern\" OR languages = \"english\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the locations and representatives' names of the gas stations owned by the companies with the 3 largest amounts of assets?",
+   "correct": false,
+   "model_sql": "SELECT g.Location, g.Representative_Name FROM gas_station g JOIN station_company sc ON g.Station_ID = sc.Station_ID JOIN company c ON sc.Company_ID = c.Company_ID WHERE c.Assets_billion IN (SELECT company_id FROM (SELECT company_id FROM company ORDER BY Assets_billion DESC LIMIT 3))",
+   "correct_sql": "SELECT T3.location , T3.Representative_Name FROM station_company AS T1 JOIN company AS T2 ON T1.company_id = T2.company_id JOIN gas_station AS T3 ON T1.station_id = T3.station_id ORDER BY T2.Assets_billion DESC LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which physicians are affiliated with either Surgery or Psychiatry department? Give me their names.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM Physician WHERE EmployeeID IN (SELECT Physician FROM Affiliated_With WHERE Department IN (SELECT DepartmentID FROM Department WHERE Name IN ('Surgery', 'Psychiatry')))",
+   "correct_sql": "SELECT T1.name FROM physician AS T1 JOIN affiliated_with AS T2 ON T1.EmployeeID = T2.physician JOIN department AS T3 ON T2.department = T3.DepartmentID WHERE T3.name = 'Surgery' OR T3.name = 'Psychiatry'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the descriptions and names of the courses that have student enrollment bigger than 2?",
+   "correct": true,
+   "model_sql": "SELECT course_description, course_name FROM Courses WHERE course_id IN (SELECT course_id FROM Student_Course_Enrolment GROUP BY course_id HAVING COUNT(student_id) > 2)",
+   "correct_sql": "SELECT T1.course_description , T1.course_name FROM Courses AS T1 JOIN Student_Course_Enrolment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name HAVING COUNT(*) > 2",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the name of the nurse who has the largest number of appointments.",
+   "correct": true,
+   "model_sql": "SELECT n.Name FROM Appointment a JOIN Nurse n ON a.PrepNurse = n.EmployeeID GROUP BY n.EmployeeID, n.Name ORDER BY COUNT(a.AppointmentID) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.name FROM nurse AS T1 JOIN appointment AS T2 ON T1.employeeid = T2.prepnurse GROUP BY T1.employeeid ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "what are name and phone number of patients who had more than one appointment?",
+   "correct": true,
+   "model_sql": "SELECT Name, Phone FROM Patient WHERE SSN IN (SELECT Patient FROM Appointment GROUP BY Patient HAVING COUNT(*) > 1)",
+   "correct_sql": "SELECT name , phone FROM appointment AS T1 JOIN patient AS T2 ON T1.patient = T2.ssn GROUP BY T1.patient HAVING count(*) > 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show year where a track with a seating at least 5000 opened and a track with seating no more than 4000 opened.",
+   "correct": false,
+   "model_sql": "SELECT YEAR(track.Year_Opened) FROM track WHERE (Seating >= 5000 OR Seating <= 4000)",
+   "correct_sql": "SELECT year_opened FROM track WHERE seating BETWEEN 4000 AND 5000",
+   "error": "no such function: YEAR"
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the three most expensive procedures.",
+   "correct": false,
+   "model_sql": "SELECT Name FROM Procedures ORDER BY Cost DESC LIMIT 3",
+   "correct_sql": "SELECT name FROM procedures ORDER BY cost LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the organisation type description of the organisation detailed as 'quo'.",
+   "correct": false,
+   "model_sql": "SELECT organisation_type_description FROM Organisation_Types WHERE organisation_type = 'quo'",
+   "correct_sql": "SELECT T1.organisation_type_description FROM organisation_Types AS T1 JOIN Organisations AS T2 ON T1.organisation_type = T2.organisation_type WHERE T2.organisation_details = 'quo'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the campus that have between 600 and 1000 faculty lines in year 2004.",
+   "correct": false,
+   "model_sql": "SELECT Campus FROM faculty WHERE Year = 2004 AND Faculty BETWEEN 600 AND 1000",
+   "correct_sql": "SELECT T1.campus FROM campuses AS t1 JOIN faculty AS t2 ON t1.id = t2.campus WHERE t2.faculty >= 600 AND t2.faculty <= 1000 AND T1.year = 2004",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List names of all pilot in descending order of age.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM pilot ORDER BY Age DESC",
+   "correct_sql": "SELECT Name FROM pilot ORDER BY Age DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "report the total number of degrees granted between 1998 and 2002.",
+   "correct": false,
+   "model_sql": "SELECT SUM(Degrees) FROM degrees WHERE Year BETWEEN 1998 AND 2002",
+   "correct_sql": "SELECT T1.campus , sum(T2.degrees) FROM campuses AS T1 JOIN degrees AS T2 ON T1.id = T2.campus WHERE T2.year >= 1998 AND T2.year <= 2002 GROUP BY T1.campus",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the id of the student who most recently registered course 301?",
+   "correct": false,
+   "model_sql": "SELECT student_id FROM Student_Course_Registrations WHERE course_id = 301 ORDER BY registration_date DESC LIMIT 1",
+   "correct_sql": "SELECT student_id FROM student_course_attendance WHERE course_id = 301 ORDER BY date_of_attendance DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the subject ID, subject name, and the corresponding number of available courses for each subject.",
+   "correct": false,
+   "model_sql": "SELECT subject_id, subject_name, COUNT(*) AS course_count FROM Subjects JOIN Courses ON Subjects.subject_id = Courses.subject_id GROUP BY subject_id, subject_name",
+   "correct_sql": "SELECT T1.subject_id , T2.subject_name , COUNT(*) FROM Courses AS T1 JOIN Subjects AS T2 ON T1.subject_id = T2.subject_id GROUP BY T1.subject_id",
+   "error": "ambiguous column name: subject_id"
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many faculty lines are there in the university that conferred the most number of degrees in year 2002?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM faculty WHERE Campus = (SELECT Campus FROM degrees WHERE Year = 2002 GROUP BY Campus ORDER BY Degrees DESC LIMIT 1)",
+   "correct_sql": "SELECT T2.faculty FROM campuses AS T1 JOIN faculty AS T2 ON T1.id = t2.campus JOIN degrees AS T3 ON T1.id = t3.campus AND t2.year = t3.year WHERE t2.year = 2002 ORDER BY t3.degrees DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many climbers are from each country?",
+   "correct": true,
+   "model_sql": "SELECT climber.Country, COUNT(*) AS climber_count FROM climber GROUP BY climber.Country",
+   "correct_sql": "SELECT Country , COUNT(*) FROM climber GROUP BY Country",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find id of candidates whose assessment code is \"Pass\"?",
+   "correct": false,
+   "model_sql": "SELECT candidate_id FROM Candidate_Assessments WHERE assessment_outcome_code = 'Pass'",
+   "correct_sql": "SELECT candidate_id FROM candidate_assessments WHERE asessment_outcome_code = \"Pass\"",
+   "error": "no such column: assessment_outcome_code"
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names and sum of checking and savings balances for accounts with savings balances higher than the average savings balance?",
+   "correct": true,
+   "model_sql": "SELECT a.name, SUM(c.balance + s.balance) FROM ACCOUNTS a JOIN CHECKING c ON a.custid = c.custid JOIN SAVINGS s ON a.custid = s.custid WHERE s.balance > (SELECT AVG(s2.balance) FROM SAVINGS s2)",
+   "correct_sql": "SELECT T1.name , T2.balance + T3.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid JOIN savings AS T3 ON T1.custid = T3.custid WHERE T3.balance > (SELECT avg(balance) FROM savings)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What country is the artist who made the fewest songs from?",
+   "correct": true,
+   "model_sql": "SELECT country FROM artist WHERE artist_name IN (SELECT artist_name FROM song GROUP BY artist_name ORDER BY COUNT(*) ASC LIMIT 1)",
+   "correct_sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name = T2.artist_name GROUP BY T2.artist_name ORDER BY count(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of the singers who sang the top 3 most highly rated songs and what countries do they hail from?",
+   "correct": true,
+   "model_sql": "SELECT artist.artist_name, artist.country FROM artist JOIN song ON artist.artist_name = song.artist_name WHERE song.rating IN (SELECT rating FROM song ORDER BY rating DESC LIMIT 3)",
+   "correct_sql": "SELECT T1.artist_name , T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name = T2.artist_name ORDER BY T2.rating DESC LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List all the subject names.",
+   "correct": true,
+   "model_sql": "SELECT subject_name FROM Subjects",
+   "correct_sql": "SELECT subject_name FROM SUBJECTS",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names and descriptions of aircrafts associated with an airport that has more total passengers than 10000000?",
+   "correct": true,
+   "model_sql": "SELECT a.Description, a.Aircraft FROM aircraft a JOIN airport_aircraft aa ON a.Aircraft_ID = aa.Aircraft_ID JOIN airport ap ON aa.Airport_ID = ap.Airport_ID WHERE ap.Total_Passengers > 10000000",
+   "correct_sql": "SELECT T1.Aircraft , T1.Description FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Total_Passengers > 10000000",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the name of the aircraft that has been named winning aircraft the most number of times.",
+   "correct": false,
+   "model_sql": "SELECT a.Aircraft FROM match m JOIN aircraft a ON m.Winning_Aircraft = a.Aircraft_ID GROUP BY a.Aircraft ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.Aircraft FROM aircraft AS T1 JOIN MATCH AS T2 ON T1.Aircraft_ID = T2.Winning_Aircraft GROUP BY T2.Winning_Aircraft ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the result description of the project whose detail is 'sint'?",
+   "correct": true,
+   "model_sql": "SELECT outcome_description FROM Research_Outcomes WHERE outcome_code = (SELECT outcome_code FROM Project_Outcomes WHERE project_id = (SELECT project_id FROM Projects WHERE project_details = 'sint'))",
+   "correct_sql": "SELECT T1.outcome_description FROM Research_outcomes AS T1 JOIN Project_outcomes AS T2 ON T1.outcome_code = T2.outcome_code JOIN Projects AS T3 ON T2.project_id = T3.project_id WHERE T3.project_details = 'sint'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which range contains the most mountains?",
+   "correct": true,
+   "model_sql": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT Range FROM mountain GROUP BY Range ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many rooms does each block floor have?",
+   "correct": true,
+   "model_sql": "SELECT BlockFloor, COUNT(*) AS RoomCount FROM Room GROUP BY BlockFloor",
+   "correct_sql": "SELECT count(*) , T1.blockfloor FROM BLOCK AS T1 JOIN room AS T2 ON T1.blockfloor = T2.blockfloor AND T1.blockcode = T2.blockcode GROUP BY T1.blockfloor",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of body builders whose total score is higher than 300?",
+   "correct": true,
+   "model_sql": "SELECT people.Name FROM body_builder JOIN people ON body_builder.People_ID = people.People_ID WHERE body_builder.Total > 300",
+   "correct_sql": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T1.Total > 300",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the maximum and minimum number of transit passengers of all aiports.",
+   "correct": true,
+   "model_sql": "SELECT MAX(Transit_Passengers) AS max_transit, MIN(Transit_Passengers) AS min_transit FROM airport",
+   "correct_sql": "SELECT max(Transit_Passengers) , min(Transit_Passengers) FROM airport",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the country of origin of the artist who is female and produced a song in Bangla?",
+   "correct": false,
+   "model_sql": "SELECT country FROM artist WHERE gender = 'Female' AND artist_name IN (SELECT artist_name FROM song WHERE languages = 'Bangla')",
+   "correct_sql": "SELECT T1.country FROM artist AS T1 JOIN song AS T2 ON T1.artist_name = T2.artist_name WHERE T1.gender = \"Female\" AND T2.languages = \"bangla\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many different roles are there on the project staff?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(DISTINCT role_code) FROM Staff_Roles",
+   "correct_sql": "SELECT count(DISTINCT role_code) FROM Project_Staff",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the team and the location of school each player belongs to?",
+   "correct": true,
+   "model_sql": "SELECT p.Team, s.Location FROM player p JOIN school s ON p.School_ID = s.School_ID",
+   "correct_sql": "SELECT T1.Team , T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID = T2.School_ID",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the denomination shared by more than one school.",
+   "correct": true,
+   "model_sql": "SELECT Denomination FROM school GROUP BY Denomination HAVING COUNT(*) > 1",
+   "correct_sql": "SELECT Denomination FROM school GROUP BY Denomination HAVING COUNT(*) > 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of the stations which serve both \"Ananthapuri Express\" and \"Guruvayur Express\" trains?",
+   "correct": false,
+   "model_sql": "SELECT s.Name FROM station s JOIN train_station ts1 ON s.Station_ID = ts1.Station_ID JOIN train t1 ON ts1.Train_ID = t1.Train_ID JOIN train_station ts2 ON s.Station_ID = ts2.Station_ID JOIN train t2 ON ts2.Train_ID = t2.Train_ID WHERE t1.Name = 'Ananthapuri Express' AND t2.Name = 'Guruvayur Express'",
+   "correct_sql": "SELECT T2.name FROM train_station AS T1 JOIN station AS T2 ON T1.station_id = T2.station_id JOIN train AS T3 ON T3.train_id = T1.train_id WHERE T3.Name = \"Ananthapuri Express\" INTERSECT SELECT T2.name FROM train_station AS T1 JOIN station AS T2 ON T1.station_id = T2.station_id JOIN train AS T3 ON T3.train_id = T1.train_id WHERE T3.Name = \"Guruvayur Express\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of artists who are Male and are from UK?",
+   "correct": true,
+   "model_sql": "SELECT artist_name FROM artist WHERE gender = 'Male' AND country = 'UK'",
+   "correct_sql": "SELECT artist_name FROM artist WHERE country = \"UK\" AND gender = \"Male\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names and dates of races, and the names of the tracks where they are held?",
+   "correct": true,
+   "model_sql": "SELECT r.Name AS Race_Name, r.Date AS Race_Date, t.Name AS Track_Name FROM race r JOIN track t ON r.Track_ID = t.Track_ID",
+   "correct_sql": "SELECT T1.name , T1.date , T2.name FROM race AS T1 JOIN track AS T2 ON T1.track_id = T2.track_id",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the login names and family names of course author and tutors?",
+   "correct": true,
+   "model_sql": "SELECT login_name, family_name FROM Course_Authors_and_Tutors",
+   "correct_sql": "SELECT login_name , family_name FROM Course_Authors_and_Tutors",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show locations and nicknames of schools.",
+   "correct": true,
+   "model_sql": "SELECT school.Location, school_details.Nickname FROM school JOIN school_details ON school.School_ID = school_details.School_ID",
+   "correct_sql": "SELECT T1.Location , T2.Nickname FROM school AS T1 JOIN school_details AS T2 ON T1.School_ID = T2.School_ID",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show me the owner of the channel with the highest rating.",
+   "correct": true,
+   "model_sql": "SELECT Owner FROM channel ORDER BY Rating_in_percent DESC LIMIT 1",
+   "correct_sql": "SELECT OWNER FROM channel ORDER BY rating_in_percent DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "For each submission, find its author and acceptance result.",
+   "correct": true,
+   "model_sql": "SELECT s.Author, a.Result FROM submission s JOIN Acceptance a ON s.Submission_ID = a.Submission_ID",
+   "correct_sql": "SELECT T2.Author , T1.Result FROM acceptance AS T1 JOIN submission AS T2 ON T1.Submission_ID = T2.Submission_ID",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the date and venue of each workshop in ascending alphabetical order of the venue.",
+   "correct": true,
+   "model_sql": "SELECT w.Date, w.Venue FROM workshop w ORDER BY w.Venue ASC",
+   "correct_sql": "SELECT Date , Venue FROM workshop ORDER BY Venue",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of departments that have primarily affiliated physicians.",
+   "correct": false,
+   "model_sql": "SELECT Name FROM Department WHERE Head IN (SELECT Physician FROM Affiliated_Where PrimaryAffiliation = TRUE)",
+   "correct_sql": "SELECT DISTINCT T2.name FROM affiliated_with AS T1 JOIN department AS T2 ON T1.department = T2.departmentid WHERE PrimaryAffiliation = 1",
+   "error": "near \"=\": syntax error"
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the name, checking balance and savings balance of all accounts in the bank sorted by their total checking and savings balance in descending order.",
+   "correct": true,
+   "model_sql": "SELECT a.name, c.balance AS checking_balance, s.balance AS savings_balance, (c.balance + s.balance) AS total_balance FROM ACCOUNTS a JOIN CHECKING c ON a.custid = c.custid JOIN SAVINGS s ON a.custid = s.custid ORDER BY total_balance DESC",
+   "correct_sql": "SELECT T2.balance , T3.balance , T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid JOIN savings AS T3 ON T1.custid = T3.custid ORDER BY T2.balance + T3.balance DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the first names of students, ordered by age from greatest to least?",
+   "correct": true,
+   "model_sql": "SELECT Fname FROM Student ORDER BY Age DESC",
+   "correct_sql": "SELECT Fname FROM STUDENT ORDER BY Age DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the department name and room for the course INTRODUCTION TO COMPUTER SCIENCE?",
+   "correct": true,
+   "model_sql": "SELECT DName, Room FROM Department WHERE DNO = (SELECT DNO FROM Course WHERE CName = 'INTRODUCTION TO COMPUTER SCIENCE')",
+   "correct_sql": "SELECT T2.Dname , T2.Room FROM COURSE AS T1 JOIN DEPARTMENT AS T2 ON T1.DNO = T2.DNO WHERE T1.CName = \"INTRODUCTION TO COMPUTER SCIENCE\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names and locations of all tracks?",
+   "correct": true,
+   "model_sql": "SELECT track.Name, track.Location FROM track",
+   "correct_sql": "SELECT name , LOCATION FROM track",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "For each course id, how many students are registered and what are the course names?",
+   "correct": false,
+   "model_sql": "SELECT course_id, course_name, COUNT(*) AS student_count FROM Student_Course_Registrations JOIN Courses ON Student_Course_Registrations.course_id = Courses.course_id GROUP BY course_id, course_name",
+   "correct_sql": "SELECT T3.course_name , count(*) FROM students AS T1 JOIN student_course_registrations AS T2 ON T1.student_id = T2.student_id JOIN courses AS T3 ON T2.course_id = T3.course_id GROUP BY T2.course_id",
+   "error": "ambiguous column name: course_id"
+  },
+  {
+   "level": "spider-valid",
+   "question": "Wat is the tax source system code and master customer id of the taxes related to each parking fine id?",
+   "correct": false,
+   "model_sql": "SELECT T1.source_system_code , T1.master_customer_id FROM parking_fines AS T1 JOIN cmi_cross_references AS T2 ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id",
+   "correct_sql": "SELECT T1.source_system_code , T1.master_customer_id , T2.council_tax_id FROM CMI_Cross_References AS T1 JOIN Parking_Fines AS T2 ON T1.cmi_cross_ref_id = T2.cmi_cross_ref_id",
+   "error": "no such column: T1.source_system_code"
+  },
+  {
+   "level": "spider-valid",
+   "question": "Order denominations in descending order of the count of schools with the denomination. Return each denomination with the count of schools.",
+   "correct": true,
+   "model_sql": "SELECT Denomination, COUNT(*) AS school_count FROM school GROUP BY Denomination ORDER BY school_count DESC",
+   "correct_sql": "SELECT Denomination , COUNT(*) FROM school GROUP BY Denomination ORDER BY COUNT(*) DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the address and staff number of the shops that do not have any happy hour.",
+   "correct": true,
+   "model_sql": "SELECT shop.Address, shop.Num_of_staff FROM shop WHERE shop.Shop_ID NOT IN (SELECT Shop_ID FROM happy_hour)",
+   "correct_sql": "SELECT address , num_of_staff FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM happy_hour)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the max and min grade point for all letter grade.",
+   "correct": false,
+   "model_sql": "SELECT MAX(gc.gradepoint) AS max_grade_point, MIN(gc.gradepoint) AS min_grade_point FROM Gradeconversion gc JOIN Enrolled_in ei ON gc.lettergrade = ei.Grade",
+   "correct_sql": "SELECT max(gradepoint) , min(gradepoint) FROM GRADECONVERSION",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many tasks are there in total?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Tasks",
+   "correct_sql": "SELECT count(*) FROM Tasks",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "what is id of students who registered some courses but the least number of courses in these students?",
+   "correct": true,
+   "model_sql": "SELECT student_id FROM Student_Course_Registrations GROUP BY student_id ORDER BY COUNT(course_id) ASC LIMIT 1",
+   "correct_sql": "SELECT student_id FROM student_course_registrations GROUP BY student_id ORDER BY count(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of all the aircrafts associated with London Gatwick airport?",
+   "correct": true,
+   "model_sql": "SELECT a.Aircraft FROM aircraft a JOIN airport_aircraft aa ON a.Aircraft_ID = aa.Aircraft_ID JOIN airport ap ON aa.Airport_ID = ap.Airport_ID WHERE ap.Airport_Name = 'London Gatwick'",
+   "correct_sql": "SELECT T1.Aircraft FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID = T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID = T3.Airport_ID WHERE T3.Airport_Name = \"London Gatwick\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of accounts with checking balances greater than the average checking balance and savings balances below the average savings balance?",
+   "correct": true,
+   "model_sql": "SELECT name FROM ACCOUNTS WHERE custid IN ( SELECT custid FROM CHECKING WHERE balance > (SELECT AVG(balance) FROM CHECKING) ) AND custid IN ( SELECT custid FROM SAVINGS WHERE balance < (SELECT AVG(balance) FROM SAVINGS) )",
+   "correct_sql": "SELECT T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid WHERE T2.balance > (SELECT avg(balance) FROM checking) INTERSECT SELECT T1.name FROM accounts AS T1 JOIN savings AS T2 ON T1.custid = T2.custid WHERE T2.balance < (SELECT avg(balance) FROM savings)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which cmi cross reference id is not related to any parking taxes?",
+   "correct": true,
+   "model_sql": "SELECT cmi_cross_ref_id FROM CMI_Cross_References WHERE cmi_cross_ref_id NOT IN (SELECT cmi_cross_ref_id FROM Parking_Fines)",
+   "correct_sql": "SELECT cmi_cross_ref_id FROM cmi_cross_references EXCEPT SELECT cmi_cross_ref_id FROM parking_fines",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the student first and last names and grade points of all enrollments.",
+   "correct": false,
+   "model_sql": "SELECT T1.LName , T1.Fname , T2.gradepoint FROM Student AS T1 JOIN Enrolled_in AS T2 ON T1.StuID = T2.StuID JOIN Gradeconversion AS T3 ON T2.Grade = T3.lettergrade",
+   "correct_sql": "SELECT T3.Fname , T3.LName , T2.gradepoint FROM ENROLLED_IN AS T1 JOIN GRADECONVERSION AS T2 JOIN STUDENT AS T3 ON T1.Grade = T2.lettergrade AND T1.StuID = T3.StuID",
+   "error": "no such column: T2.gradepoint"
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the name, location, open year for all tracks with a seating higher than the average.",
+   "correct": true,
+   "model_sql": "SELECT track.Name, track.Location, track.Year_Opened FROM track WHERE track.Seating > (SELECT AVG(Seating) FROM track)",
+   "correct_sql": "SELECT name , LOCATION , year_opened FROM track WHERE seating > (SELECT avg(seating) FROM track)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the birthdays of people in ascending order of height?",
+   "correct": false,
+   "model_sql": "SELECT people.Birth_Date FROM people JOIN body_builder ON people.People_ID = body_builder.People_ID ORDER BY people.Height ASC",
+   "correct_sql": "SELECT Birth_Date FROM People ORDER BY Height ASC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the names and origins of people who are not body builders.",
+   "correct": true,
+   "model_sql": "SELECT Name, Birth_Place FROM people WHERE People_ID NOT IN (SELECT People_ID FROM body_builder)",
+   "correct_sql": "SELECT Name , birth_place FROM people EXCEPT SELECT T1.Name , T1.birth_place FROM people AS T1 JOIN body_builder AS T2 ON T1.people_id = T2.people_id",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which schools have more than 1 player? Give me the school locations.",
+   "correct": true,
+   "model_sql": "SELECT school.Location FROM school JOIN player ON school.School_ID = player.School_ID GROUP BY school.School_ID, school.Location HAVING COUNT(player.Player_ID) > 1",
+   "correct_sql": "SELECT T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID = T2.School_ID GROUP BY T1.School_ID HAVING COUNT(*) > 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which campus was opened between 1935 and 1939?",
+   "correct": true,
+   "model_sql": "SELECT Campus FROM Campuses WHERE YEAR BETWEEN 1935 AND 1939",
+   "correct_sql": "SELECT campus FROM campuses WHERE YEAR >= 1935 AND YEAR <= 1939",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the names of mountains with height more than 5000 or prominence more than 1000.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000",
+   "correct_sql": "SELECT Name FROM mountain WHERE Height > 5000 OR Prominence > 1000",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the author who achieved the highest score in a submission.",
+   "correct": true,
+   "model_sql": "SELECT Author FROM submission ORDER BY Scores DESC LIMIT 1",
+   "correct_sql": "SELECT Author FROM submission ORDER BY Scores DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the average snatch score of body builders?",
+   "correct": true,
+   "model_sql": "SELECT AVG(bb.Snatch) FROM body_builder bb JOIN people p ON bb.People_ID = p.People_ID",
+   "correct_sql": "SELECT avg(Snatch) FROM body_builder",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which physicians prescribe a medication of brand X? Tell me the name and position of those physicians.",
+   "correct": true,
+   "model_sql": "SELECT p.Name, p.Position FROM Physician p JOIN Prescribes pr ON p.EmployeeID = pr.Physician JOIN Medication m ON pr.Medication = m.Code WHERE m.Brand = 'X'",
+   "correct_sql": "SELECT DISTINCT T1.name , T1.position FROM physician AS T1 JOIN prescribes AS T2 ON T1.employeeid = T2.physician JOIN medication AS T3 ON T3.code = T2.medication WHERE T3.Brand = \"X\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many project staff worked as leaders or started working before '1989-04-24 23:51:54'?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM Project_Staff WHERE role_code = 'Leader' OR date_from < '1989-04-24 23:51:54'",
+   "correct_sql": "SELECT count(*) FROM Project_Staff WHERE role_code = 'leader' OR date_from < '1989-04-24 23:51:54'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the names and heights of buildings with at least two institutions founded after 1880.",
+   "correct": true,
+   "model_sql": "SELECT b.Name, b.Height_feet FROM building b JOIN Institution i ON b.building_id = i.building_id WHERE i.Founded > 1880 GROUP BY b.building_id, b.Name, b.Height_feet HAVING COUNT(i.Institution_id) >= 2",
+   "correct_sql": "SELECT T1.name , T1.height_feet FROM building AS T1 JOIN institution AS T2 ON T1.building_id = T2.building_id WHERE T2.founded > 1880 GROUP BY T1.building_id HAVING count(*) >= 2",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the names of aircrafts and that won matches at least twice.",
+   "correct": true,
+   "model_sql": "SELECT a.Aircraft FROM match m JOIN aircraft a ON m.Winning_Aircraft = a.Aircraft_ID GROUP BY a.Aircraft HAVING COUNT(m.Winning_Pilot) >= 2",
+   "correct_sql": "SELECT T1.Aircraft FROM aircraft AS T1 JOIN MATCH AS T2 ON T1.Aircraft_ID = T2.Winning_Aircraft GROUP BY T2.Winning_Aircraft HAVING COUNT(*) >= 2",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many tasks are there?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM Tasks",
+   "correct_sql": "SELECT count(*) FROM Tasks",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the name of medication used on the patient who stays in room 111?",
+   "correct": true,
+   "model_sql": "SELECT m.Name FROM Medication m JOIN Prescribes p ON m.Code = p.Medication JOIN Patient pa ON p.Patient = pa.SSN JOIN Stay s ON pa.SSN = s.Patient WHERE s.Room = 111",
+   "correct_sql": "SELECT T4.name FROM stay AS T1 JOIN patient AS T2 ON T1.Patient = T2.SSN JOIN Prescribes AS T3 ON T3.Patient = T2.SSN JOIN Medication AS T4 ON T3.Medication = T4.Code WHERE room = 111",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the description of all aircrafts.",
+   "correct": true,
+   "model_sql": "SELECT Description FROM aircraft",
+   "correct_sql": "SELECT Description FROM aircraft",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the average fee on a CSU campus in 2005?",
+   "correct": true,
+   "model_sql": "SELECT AVG(CampusFee) FROM csu_fees WHERE Year = 2005",
+   "correct_sql": "SELECT avg(campusfee) FROM csu_fees WHERE YEAR = 2005",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the name of accounts whose checking balance is below the average checking balance.",
+   "correct": true,
+   "model_sql": "SELECT name FROM ACCOUNTS WHERE custid IN (SELECT custid FROM CHECKING WHERE balance < (SELECT AVG(balance) FROM CHECKING))",
+   "correct_sql": "SELECT T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid WHERE T2.balance < (SELECT avg(balance) FROM checking)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the companies and main industries of all companies that are not headquartered in the United States?",
+   "correct": false,
+   "model_sql": "SELECT Company, Main_Industry FROM company WHERE Headquarters != 'United States'",
+   "correct_sql": "SELECT company , main_industry FROM company WHERE headquarters != 'USA'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "List the names of patients who have made appointments.",
+   "correct": false,
+   "model_sql": "SELECT Name FROM Patient WHERE SSN IN (SELECT Patient FROM Appointment)",
+   "correct_sql": "SELECT name FROM appointment AS T1 JOIN patient AS T2 ON T1.patient = T2.ssn",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find out the send dates of the documents with the grant amount of more than 5000 were granted by organisation type described",
+   "correct": false,
+   "model_sql": "SELECT D.sent_date FROM Documents D JOIN Grants G ON D.grant_id = G.grant_id JOIN Organisations O ON G.organisation_id = O.organisation_id WHERE G.grant_amount > 5000 AND O.organisation_type = 'described'",
+   "correct_sql": "SELECT T1.sent_date FROM documents AS T1 JOIN Grants AS T2 ON T1.grant_id = T2.grant_id JOIN Organisations AS T3 ON T2.organisation_id = T3.organisation_id JOIN organisation_Types AS T4 ON T3.organisation_type = T4.organisation_type WHERE T2.grant_amount > 5000 AND T4.organisation_type_description = 'Research'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Count the number of artists who are older than 46 and joined after 1990.",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM artist WHERE Age > 46 AND Year_Join > 1990",
+   "correct_sql": "SELECT count(*) FROM artist WHERE age > 46 AND year_join > 1990",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many accounts have a savings balance above the average savings balance?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM SAVINGS WHERE balance > (SELECT AVG(balance) FROM SAVINGS)",
+   "correct_sql": "SELECT count(*) FROM savings WHERE balance > (SELECT avg(balance) FROM savings)",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Return the average and minimum ages across artists from the United States.",
+   "correct": true,
+   "model_sql": "SELECT AVG(Age) AS average_age, MIN(Age) AS min_age FROM artist WHERE Country = 'United States'",
+   "correct_sql": "SELECT avg(age) , min(age) FROM artist WHERE country = 'United States'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which campus has the most degrees conferred in all times?",
+   "correct": true,
+   "model_sql": "SELECT Campus FROM degrees GROUP BY Campus ORDER BY SUM(Degrees) DESC LIMIT 1",
+   "correct_sql": "SELECT campus FROM degrees GROUP BY campus ORDER BY sum(degrees) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show institution types, along with the number of institutions and total enrollment for each type.",
+   "correct": true,
+   "model_sql": "SELECT Type, COUNT(*) AS institution_count, SUM(Enrollment) AS total_enrollment FROM Institution GROUP BY Type",
+   "correct_sql": "SELECT TYPE , count(*) , sum(enrollment) FROM institution GROUP BY TYPE",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the first names of students whose first names contain letter \"a\".",
+   "correct": false,
+   "model_sql": "SELECT Fname FROM Student WHERE Fname LIKE '%a%'",
+   "correct_sql": "SELECT DISTINCT Fname FROM STUDENT WHERE Fname LIKE '%a%'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What is the average score of submissions?",
+   "correct": true,
+   "model_sql": "SELECT AVG(Scores) FROM submission",
+   "correct_sql": "SELECT avg(Scores) FROM submission",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Which channels are not owned by CCTV? Give me the channel names.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM channel WHERE Owner != 'CCTV'",
+   "correct_sql": "SELECT name FROM channel WHERE OWNER != 'CCTV'",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names and headquarters of all companies ordered by descending market value?",
+   "correct": true,
+   "model_sql": "SELECT Company, Headquarters FROM company ORDER BY Market_Value DESC",
+   "correct_sql": "SELECT company , headquarters FROM company ORDER BY market_value DESC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many exhibitions has each artist had?",
+   "correct": true,
+   "model_sql": "SELECT artist.Name, COUNT(exhibition.Exhibition_ID) AS exhibition_count FROM artist JOIN exhibition ON artist.Artist_ID = exhibition.Artist_ID GROUP BY artist.Artist_ID, artist.Name",
+   "correct_sql": "SELECT T2.name , count(*) FROM exhibition AS T1 JOIN artist AS T2 ON T1.artist_id = T2.artist_id GROUP BY T1.artist_id",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the number of checking accounts for each account name.",
+   "correct": true,
+   "model_sql": "SELECT name, COUNT(*) AS checking_account_count FROM ACCOUNTS JOIN CHECKING ON ACCOUNTS.custid = CHECKING.custid GROUP BY name",
+   "correct_sql": "SELECT count(*) , T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid = T2.custid GROUP BY T1.name",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the names of the pilots in alphabetical order?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM pilot ORDER BY Name ASC",
+   "correct_sql": "SELECT Name FROM pilot ORDER BY Name ASC",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "What are the addresses of the course authors or tutors with personal name \"Cathrine\"",
+   "correct": true,
+   "model_sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors WHERE personal_name = 'Cathrine'",
+   "correct_sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors WHERE personal_name = \"Cathrine\"",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "How many climbers are there?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM climber",
+   "correct_sql": "SELECT count(*) FROM climber",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Find the total rating ratio for each channel owner.",
+   "correct": false,
+   "model_sql": "SELECT c.Owner, SUM(c.Rating_in_percent) / COUNT(DISTINCT c.Channel_ID) AS total_rating_ratio FROM channel c GROUP BY c.Owner",
+   "correct_sql": "SELECT sum(Rating_in_percent) , OWNER FROM channel GROUP BY OWNER",
+   "error": ""
+  },
+  {
+   "level": "spider-valid",
+   "question": "Show the colleges that have both authors with submission score larger than 90 and authors with submission score smaller than 80.",
+   "correct": true,
+   "model_sql": "SELECT college FROM submission WHERE scores > 90 INTERSECT SELECT college FROM submission WHERE scores < 80",
+   "correct_sql": "SELECT College FROM submission WHERE Scores > 90 INTERSECT SELECT College FROM submission WHERE Scores < 80",
+   "error": ""
+  }
+ ]
+}

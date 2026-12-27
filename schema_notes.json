@@ -1,0 +1,26 @@
+[
+  {
+    "columns": ["jobs.salary_min", "jobs.salary_max", "jobs.min_experience", "jobs.max_experience"],
+    "note": "\"salary\" alone means (salary_min + salary_max) / 2.0. Salaries are yearly US dollars, experience is in years."
+  },
+  {
+    "columns": ["jobs.posting_date", "jobs.country", "jobs.city", "jobs.company_city", "jobs.company_state"],
+    "note": "posting_date looks like 2022-04-24. country and city are where the job is; company_city and company_state are the head office."
+  },
+  {
+    "columns": ["jobs.work_type"],
+    "note": "work_type: Intern, Temporary, Full-Time, Contract, Part-Time"
+  },
+  {
+    "columns": ["jobs.qualification"],
+    "note": "qualification: BA, BBA, BCA, B.Com, B.Tech, M.Com, M.Tech, MBA, MCA, PhD"
+  },
+  {
+    "columns": ["jobs.gender_preference"],
+    "note": "gender_preference: Male, Female, Both"
+  },
+  {
+    "columns": ["jobs.company"],
+    "note": "Missing company details are 'Unknown'."
+  }
+]

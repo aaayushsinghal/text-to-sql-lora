@@ -1,0 +1,808 @@
+{
+ "summary": {
+  "all": "71/100",
+  "spider": "71/100"
+ },
+ "answers": [
+  {
+   "level": "spider",
+   "question": "What model has the most different versions?",
+   "correct": false,
+   "model_sql": "SELECT model FROM model_list GROUP BY model ORDER BY COUNT(DISTINCT year) DESC LIMIT 1",
+   "correct_sql": "SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;",
+   "error": "no such column: year"
+  },
+  {
+   "level": "spider",
+   "question": "Count the number of different nationalities.",
+   "correct": true,
+   "model_sql": "SELECT count(DISTINCT Nationality) FROM people",
+   "correct_sql": "SELECT count(DISTINCT Nationality) FROM people",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the citizenships that are shared by singers with a birth year before 1945 and after 1955?",
+   "correct": false,
+   "model_sql": "SELECT DISTINCT Citizenship FROM singer WHERE Birth_Year < 1945 AND Birth_Year > 1955",
+   "correct_sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945 INTERSECT SELECT Citizenship FROM singer WHERE Birth_Year > 1955",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the names of poker players ordered by the final tables made in ascending order.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Final_Table_Made ASC",
+   "correct_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Final_Table_Made",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the package options and the name of the series for the TV Channel that supports high definition TV?",
+   "correct": false,
+   "model_sql": "SELECT Package_Option , series_name FROM TV_Channel WHERE Hight_definition_TV = \"Yes\"",
+   "correct_sql": "SELECT package_option , series_name FROM TV_Channel WHERE hight_definition_TV = \"yes\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the version number and template type code for the template with version number later than 5?",
+   "correct": true,
+   "model_sql": "SELECT version_number , template_type_code FROM templates WHERE version_number > 5",
+   "correct_sql": "SELECT version_number , template_type_code FROM Templates WHERE version_number > 5",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are all distinct countries where singers above age 20 are from?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+   "correct_sql": "SELECT DISTINCT country FROM singer WHERE age > 20",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many orchestras does each record company manage?",
+   "correct": true,
+   "model_sql": "SELECT record_company , count(*) FROM orchestra GROUP BY record_company",
+   "correct_sql": "SELECT Record_Company , COUNT(*) FROM orchestra GROUP BY Record_Company",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "find the package option of the tv channel that do not have any cartoon directed by Ben Jones.",
+   "correct": false,
+   "model_sql": "SELECT T2.Package_Option FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T2.directed_by != \"Ben Jones\"",
+   "correct_sql": "SELECT package_option FROM TV_Channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by = 'Ben Jones')",
+   "error": "no such column: T2.Package_Option"
+  },
+  {
+   "level": "spider",
+   "question": "Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582 .",
+   "correct": true,
+   "model_sql": "SELECT first_name FROM students WHERE permanent_address_id = \"Haiti\" OR cell_mobile_number = \"09700166582\"",
+   "correct_sql": "select t1.first_name from students as t1 join addresses as t2 on t1.permanent_address_id = t2.address_id where t2.country = 'haiti' or t1.cell_mobile_number = '09700166582'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the vote ids, phone numbers and states of all votes.",
+   "correct": true,
+   "model_sql": "SELECT vote_id , phone_number , state FROM votes",
+   "correct_sql": "SELECT vote_id , phone_number , state FROM votes",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Count the number of United Airlines flights arriving in ASY Airport.",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode WHERE T1.airline = 1 AND T2.airportname = \"ASY\"",
+   "correct_sql": "SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid WHERE T1.Airline = \"United Airlines\" AND T2.DestAirport = \"ASY\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the id of the pet owned by the student whose last name is 'Smith'?",
+   "correct": true,
+   "model_sql": "SELECT T1.petid FROM has_pet AS T1 JOIN pets AS T2 ON T1.petid = T2.petid JOIN student AS T3 ON T1.stuid = T3.stuid WHERE T3.lname = \"Smith\"",
+   "correct_sql": "SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid WHERE T1.Lname = 'Smith'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Find the number of owners who do not own any dogs at this moment.",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM owners WHERE owner_id NOT IN (SELECT owner_id FROM dogs)",
+   "correct_sql": "SELECT count(*) FROM Owners WHERE owner_id NOT IN ( SELECT owner_id FROM Dogs )",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What other details can you tell me about students in reverse alphabetical order?",
+   "correct": true,
+   "model_sql": "SELECT other_student_details FROM Students ORDER BY last_name DESC , first_name DESC",
+   "correct_sql": "SELECT other_student_details FROM Students ORDER BY other_student_details DESC",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which address holds the most number of students currently? List the address id and all lines.",
+   "correct": false,
+   "model_sql": "SELECT address_id , line_1 , line_2 , line_3 FROM Addresses GROUP BY address_id ORDER BY count(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.address_id , T1.line_1 , T1.line_2 FROM Addresses AS T1 JOIN Students AS T2 ON T1.address_id = T2.current_address_id GROUP BY T1.address_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names and areas of countries with the top 5 largest area?",
+   "correct": true,
+   "model_sql": "SELECT name , surfacearea FROM country ORDER BY surfacearea DESC LIMIT 5",
+   "correct_sql": "SELECT Name , SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Find the total number of tours for each ranking date.",
+   "correct": true,
+   "model_sql": "SELECT ranking_date , sum(tours) FROM rankings GROUP BY ranking_date",
+   "correct_sql": "SELECT sum(tours) , ranking_date FROM rankings GROUP BY ranking_date",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Give the name of the student with the most likes.",
+   "correct": false,
+   "model_sql": "SELECT name FROM likes GROUP BY student_id ORDER BY count(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+   "error": "no such column: name"
+  },
+  {
+   "level": "spider",
+   "question": "What is the average GNP and total population in all nations whose government is US territory?",
+   "correct": false,
+   "model_sql": "SELECT avg(GNP) , sum(Population) FROM country WHERE GovernmentForm = \"US territory\"",
+   "correct_sql": "SELECT avg(GNP) , sum(population) FROM country WHERE GovernmentForm = \"US Territory\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many car models were produced by the maker with full name American Motor Company?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM model_list AS T1 JOIN car_makers AS T2 ON T1.Maker = T2.Id WHERE T2.FullName = \"American Motor Company\"",
+   "correct_sql": "SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker WHERE T1.FullName = 'American Motor Company';",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Give the airport code and airport name corresonding to the city Anthony.",
+   "correct": true,
+   "model_sql": "SELECT AirportCode , AirportName FROM airports WHERE City = \"Anthony\"",
+   "correct_sql": "SELECT AirportCode , AirportName FROM AIRPORTS WHERE city = \"Anthony\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which airlines have at least 10 flights?",
+   "correct": false,
+   "model_sql": "SELECT Airline FROM airlines GROUP BY Airline HAVING COUNT(*) >= 10",
+   "correct_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline HAVING count(*) > 10",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the sname of every sing that does not have any song?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)",
+   "correct_sql": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Show the ids of high schoolers who have friends and are also liked by someone else.",
+   "correct": false,
+   "model_sql": "SELECT T1.ID FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.ID = T2.friend_id WHERE T1.ID IN (SELECT T1.student_id FROM Likes AS T1 JOIN Friend AS T2 ON T1.liked_id = T2.friend_id)",
+   "correct_sql": "SELECT student_id FROM Friend INTERSECT SELECT liked_id FROM Likes",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Give the flight numbers of flights landing at APG.",
+   "correct": true,
+   "model_sql": "SELECT FlightNo FROM flights WHERE DestAirport = \"APG\"",
+   "correct_sql": "SELECT FlightNo FROM FLIGHTS WHERE DestAirport = \"APG\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "When is the first transcript released? List the date and details.",
+   "correct": true,
+   "model_sql": "SELECT transcript_date , other_details FROM Transcripts ORDER BY transcript_date LIMIT 1",
+   "correct_sql": "SELECT transcript_date , other_details FROM Transcripts ORDER BY transcript_date ASC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Show all template type codes that are not used by any document.",
+   "correct": false,
+   "model_sql": "SELECT template_type_code FROM ref_template_types WHERE template_type_code NOT IN (SELECT template_type_code FROM templates)",
+   "correct_sql": "SELECT template_type_code FROM Templates EXCEPT SELECT template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id = T2.template_id",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List pairs of the owner's first name and the dogs's name.",
+   "correct": false,
+   "model_sql": "SELECT T1.first_name , T2.name FROM dogs AS T1 JOIN owners AS T2 ON T1.owner_id = T2.owner_id",
+   "correct_sql": "SELECT T1.first_name , T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id",
+   "error": "no such column: T1.first_name"
+  },
+  {
+   "level": "spider",
+   "question": "What are the ids and makers of all car makers that produce at least 2 models and make more than 3 cars?",
+   "correct": false,
+   "model_sql": "SELECT T1.id , T1.maker FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker GROUP BY T1.id HAVING COUNT(*) >= 2 AND COUNT(*) > 3",
+   "correct_sql": "SELECT T1.Id , T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker GROUP BY T1.Id HAVING count(*) >= 2 INTERSECT SELECT T1.Id , T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker JOIN CAR_NAMES AS T3 ON T2.model = T3.model GROUP BY T1.Id HAVING count(*) > 3;",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the different addresses that have students living there?",
+   "correct": false,
+   "model_sql": "SELECT DISTINCT address_id FROM students",
+   "correct_sql": "SELECT count(DISTINCT current_address_id) FROM Students",
+   "error": "no such column: address_id"
+  },
+  {
+   "level": "spider",
+   "question": "What is the number of cars with a greater accelerate than the one with the most horsepower?",
+   "correct": false,
+   "model_sql": "SELECT count(*) FROM cars_data WHERE accelerate > (SELECT max(accelerate) FROM cars_data WHERE horsepower = (SELECT max(horsepower) FROM cars_data))",
+   "correct_sql": "SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate > ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many cartoons did each director create?",
+   "correct": true,
+   "model_sql": "SELECT directed_by , count(*) FROM cartoon GROUP BY directed_by",
+   "correct_sql": "SELECT count(*) , Directed_by FROM cartoon GROUP BY Directed_by",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many different templates do all document use?",
+   "correct": true,
+   "model_sql": "SELECT count(DISTINCT template_id) FROM documents",
+   "correct_sql": "SELECT count(DISTINCT template_id) FROM Documents",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names of poker players, ordered ascending by the number of final tables they have made?",
+   "correct": false,
+   "model_sql": "SELECT T1.Name FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T1.Final_Table_Made ASC",
+   "correct_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Final_Table_Made",
+   "error": "no such column: T1.Name"
+  },
+  {
+   "level": "spider",
+   "question": "Give the code of the airport with the least flights.",
+   "correct": false,
+   "model_sql": "SELECT AirportCode FROM airports GROUP BY AirportCode ORDER BY COUNT(*) LIMIT 1",
+   "correct_sql": "SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode = T2.DestAirport OR T1.AirportCode = T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are names of countries with the top 3 largest population?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3",
+   "correct_sql": "SELECT Name FROM country ORDER BY Population DESC LIMIT 3",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the notes of the death events which has substring 'East'?",
+   "correct": true,
+   "model_sql": "SELECT note FROM death WHERE note LIKE '%East%'",
+   "correct_sql": "SELECT note FROM death WHERE note LIKE '%East%'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the number of concerts that occurred in the stadium with the largest capacity ?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM concert WHERE stadium_id = (SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1)",
+   "correct_sql": "select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the total population and average area of countries in the continent of North America whose area is bigger than 3000 ?",
+   "correct": false,
+   "model_sql": "SELECT sum(surfacearea) , avg(surfacearea) FROM country WHERE continent = \"North America\" AND surfacearea > 3000",
+   "correct_sql": "select sum(population) , avg(surfacearea) from country where continent = \"north america\" and surfacearea > 3000",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Find the name of the shops that do not hire any employee.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM shop WHERE Shop_ID NOT IN (SELECT Shop_ID FROM hiring)",
+   "correct_sql": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the title of all cartoon directed by \"Ben Jones\" or \"Brandon Vietti\".",
+   "correct": true,
+   "model_sql": "SELECT title FROM cartoon WHERE directed_by = \"Ben Jones\" OR directed_by = \"Brandon Vietti\"",
+   "correct_sql": "SELECT Title FROM Cartoon WHERE Directed_by = \"Ben Jones\" OR Directed_by = \"Brandon Vietti\";",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What airline serves the most flights?",
+   "correct": true,
+   "model_sql": "SELECT Airline FROM airlines GROUP BY Airline ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline GROUP BY T1.Airline ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the first name of the student whose permanent address is different from his or her current one?",
+   "correct": true,
+   "model_sql": "SELECT first_name FROM students WHERE permanent_address_id != current_address_id",
+   "correct_sql": "SELECT first_name FROM Students WHERE current_address_id != permanent_address_id",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are flight numbers of Airline \"United Airlines\"?",
+   "correct": true,
+   "model_sql": "SELECT FlightNo FROM flights WHERE Airline = (SELECT uid FROM airlines WHERE Airline = \"United Airlines\")",
+   "correct_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid = T1.Airline WHERE T2.Airline = \"United Airlines\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names of high schoolers who have likes, and how many likes does each have?",
+   "correct": false,
+   "model_sql": "SELECT name , count(*) FROM likes WHERE student_id = liked_id GROUP BY name",
+   "correct_sql": "SELECT T2.name , count(*) FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id GROUP BY T1.student_id",
+   "error": "no such column: name"
+  },
+  {
+   "level": "spider",
+   "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+   "correct": true,
+   "model_sql": "SELECT T1.name , T1.capacity FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T2.year >= 2014 GROUP BY T1.stadium_id ORDER BY count(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T2.name , T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.year >= 2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the total number of airlines?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM airlines",
+   "correct_sql": "SELECT count(*) FROM AIRLINES",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are all different template ids used for documents, and how many times were each of them used?",
+   "correct": true,
+   "model_sql": "SELECT T1.template_id , count(*) FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id",
+   "correct_sql": "SELECT template_id , count(*) FROM Documents GROUP BY template_id",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the different template type codes, and how many documents use each type?",
+   "correct": false,
+   "model_sql": "SELECT T1.template_type_code , count(*) FROM documents AS T1 JOIN templates AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code",
+   "correct_sql": "SELECT T1.template_type_code , count(*) FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_type_code",
+   "error": "no such column: T1.template_type_code"
+  },
+  {
+   "level": "spider",
+   "question": "Which professionals live in a city containing the substring 'West'? List his or her role, street, city and state.",
+   "correct": true,
+   "model_sql": "SELECT role_code , street , city , state FROM Professionals WHERE city LIKE '%West%'",
+   "correct_sql": "SELECT role_code , street , city , state FROM professionals WHERE city LIKE '%West%'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the zip code of the address in the city Port Chelsea?",
+   "correct": true,
+   "model_sql": "SELECT zip_postcode FROM Addresses WHERE city = \"Port Chelsea\"",
+   "correct_sql": "SELECT zip_postcode FROM Addresses WHERE city = 'Port Chelsea'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which unique cities are in Asian countries where Chinese is the official language ?",
+   "correct": false,
+   "model_sql": "SELECT DISTINCT T1.name FROM city AS T1 JOIN country AS T2 ON T1.countrycode = T2.code WHERE T2.continent = \"Asia\" AND T2.language = \"Chinese\"",
+   "correct_sql": "select distinct t3.name from country as t1 join countrylanguage as t2 on t1.code = t2.countrycode join city as t3 on t1.code = t3.countrycode where t2.isofficial = 't' and t2.language = 'chinese' and t1.continent = \"asia\"",
+   "error": "no such column: T2.language"
+  },
+  {
+   "level": "spider",
+   "question": "Return the money rank of the player with the greatest earnings.",
+   "correct": true,
+   "model_sql": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1",
+   "correct_sql": "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names of the singers who are not French citizens?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM singer WHERE Citizenship != \"France\"",
+   "correct_sql": "SELECT Name FROM singer WHERE Citizenship != \"France\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the population, name and leader of the country with the largest area?",
+   "correct": true,
+   "model_sql": "SELECT population , name , headofstate FROM country ORDER BY surfacearea DESC LIMIT 1",
+   "correct_sql": "SELECT Name , population , HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names of people who are not from Russia?",
+   "correct": true,
+   "model_sql": "SELECT Name FROM people WHERE Nationality != \"Russia\"",
+   "correct_sql": "SELECT Name FROM people WHERE Nationality != \"Russia\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Count the number of paragraphs.",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM Paragraphs",
+   "correct_sql": "SELECT count(*) FROM Paragraphs",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is name of the country that speaks the largest number of languages?",
+   "correct": true,
+   "model_sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY count(DISTINCT T2.language) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the name of singers in ascending order of net worth.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC",
+   "correct_sql": "SELECT Name FROM singer ORDER BY Net_Worth_Millions ASC",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many cities in each district have a population that is above the average population across all cities?",
+   "correct": true,
+   "model_sql": "SELECT district , count(*) FROM city WHERE population > (SELECT avg(population) FROM city) GROUP BY district",
+   "correct_sql": "SELECT count(*) , District FROM city WHERE Population > (SELECT avg(Population) FROM city) GROUP BY District",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many official languages does Afghanistan have?",
+   "correct": false,
+   "model_sql": "SELECT count(*) FROM countrylanguage WHERE countrycode = \"AFG\" AND isofficial = \"Yes\"",
+   "correct_sql": "SELECT COUNT(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Name = \"Afghanistan\" AND IsOfficial = \"T\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many paragraphs in total?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM Paragraphs",
+   "correct_sql": "SELECT count(*) FROM Paragraphs",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which district has both stores with less than 3000 products and stores with more than 10000 products?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT district FROM shop WHERE number_products < 3000 INTERSECT SELECT DISTINCT district FROM shop WHERE number_products > 10000",
+   "correct_sql": "SELECT district FROM shop WHERE Number_products < 3000 INTERSECT SELECT district FROM shop WHERE Number_products > 10000",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the total population of Gelderland district?",
+   "correct": true,
+   "model_sql": "SELECT sum(population) FROM city WHERE district = \"Gelderland\"",
+   "correct_sql": "SELECT sum(Population) FROM city WHERE District = \"Gelderland\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Return the number of flights arriving in Aberdeen.",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM flights AS T1 JOIN airports AS T2 ON T1.destairport = T2.airportcode WHERE T2.city = \"Aberdeen\"",
+   "correct_sql": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the ids and names of all countries that either have more than 3 car makers or produce fiat model ?",
+   "correct": false,
+   "model_sql": "SELECT country_id , country_name FROM countries WHERE country_id IN (SELECT country_id FROM car_makers GROUP BY country_id HAVING COUNT(*) > 3) OR country_name = \"Fiat\"",
+   "correct_sql": "select t1.countryid , t1.countryname from countries as t1 join car_makers as t2 on t1.countryid = t2.country group by t1.countryid having count(*) > 3 union select t1.countryid , t1.countryname from countries as t1 join car_makers as t2 on t1.countryid = t2.country join model_list as t3 on t2.id = t3.maker where t3.model = 'fiat';",
+   "error": "no such column: country_id"
+  },
+  {
+   "level": "spider",
+   "question": "How many cartoons were written by \"Joseph Kuhr\"?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM Cartoon WHERE Written_by = \"Joseph Kuhr\"",
+   "correct_sql": "SELECT count(*) FROM Cartoon WHERE Written_by = \"Joseph Kuhr\";",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Give the names of countries that are in Europe and have a population equal to 80000.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM country WHERE continent = \"Europe\" AND population = 80000",
+   "correct_sql": "SELECT Name FROM country WHERE continent = \"Europe\" AND Population = \"80000\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the opening year and staff number of the museum named Plaza Museum?",
+   "correct": true,
+   "model_sql": "SELECT Open_Year , Num_of_Staff FROM museum WHERE Name = \"Plaza Museum\"",
+   "correct_sql": "SELECT Num_of_Staff , Open_Year FROM museum WHERE name = 'Plaza Museum'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "How many pets have a greater weight than 10?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM pets WHERE weight > 10",
+   "correct_sql": "SELECT count(*) FROM pets WHERE weight > 10",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the names and ids of all makers with more than 3 models?",
+   "correct": false,
+   "model_sql": "SELECT T1.fullname , T1.id FROM car_makers AS T1 JOIN model_list AS T2 ON T1.id = T2.maker WHERE count(*) > 3",
+   "correct_sql": "SELECT T1.FullName , T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id = T2.Maker GROUP BY T1.Id HAVING count(*) > 3;",
+   "error": "misuse of aggregate function count()"
+  },
+  {
+   "level": "spider",
+   "question": "How many museums were opened after 2013 or before 2008?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM museum WHERE open_year > 2013 OR open_year < 2008",
+   "correct_sql": "SELECT count(*) FROM museum WHERE open_year > 2013 OR open_year < 2008",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the semester which most student registered in? Show both the name and the id.",
+   "correct": false,
+   "model_sql": "SELECT semester_name , semester_id FROM Semesters GROUP BY semester_id ORDER BY count(*) DESC LIMIT 1",
+   "correct_sql": "SELECT T1.semester_name , T1.semester_id FROM Semesters AS T1 JOIN Student_Enrolment AS T2 ON T1.semester_id = T2.semester_id GROUP BY T1.semester_id ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are flight numbers of flights departing from City \"Aberdeen \"?",
+   "correct": true,
+   "model_sql": "SELECT FlightNo FROM flights WHERE SourceAirport = \"Aberdeen\"",
+   "correct_sql": "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode WHERE T2.City = \"Aberdeen\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the title of all  Cartoons showed on TV Channel with series name \"Sky Radio\".",
+   "correct": true,
+   "model_sql": "SELECT T1.title FROM Cartoon AS T1 JOIN TV_Channel AS T2 ON T1.channel = T2.id WHERE T2.series_name = \"Sky Radio\"",
+   "correct_sql": "SELECT T2.Title FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.id = T2.Channel WHERE T1.series_name = \"Sky Radio\";",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the average weight of cars each year?",
+   "correct": true,
+   "model_sql": "SELECT avg(weight) , year FROM cars_data GROUP BY year",
+   "correct_sql": "SELECT avg(Weight) , YEAR FROM CARS_DATA GROUP BY YEAR;",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "For a volvo model, how many cylinders does the version with least accelerate have?",
+   "correct": false,
+   "model_sql": "SELECT T2.cylinders FROM car_names AS T1 JOIN cars_data AS T2 ON T1.makeid = T2.id WHERE T1.model = \"Volvo\" ORDER BY T2.accelerate LIMIT 1",
+   "correct_sql": "SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id = T2.MakeId WHERE T2.Model = 'volvo' ORDER BY T1.accelerate ASC LIMIT 1;",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Give me Brazil’s population and life expectancies.",
+   "correct": true,
+   "model_sql": "SELECT population , lifeexpectancy FROM country WHERE name = \"Brazil\"",
+   "correct_sql": "SELECT Population , LifeExpectancy FROM country WHERE Name = \"Brazil\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the song titles and singer names?",
+   "correct": true,
+   "model_sql": "SELECT T1.title , T2.name FROM song AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id",
+   "correct_sql": "SELECT T2.Title , T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which countries have either English or Dutch as an official language?",
+   "correct": false,
+   "model_sql": "SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.isofficial = 'Yes' AND T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.isofficial = 'Yes' AND T2.language = 'Dutch'",
+   "correct_sql": "SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = \"English\" AND IsOfficial = \"T\" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = \"Dutch\" AND IsOfficial = \"T\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the feature type name of feature AirCon?",
+   "correct": true,
+   "model_sql": "SELECT feature_type_name FROM other_available_features AS T1 JOIN ref_feature_types AS T2 ON T1.feature_type_code = T2.feature_type_code WHERE T1.feature_name = \"AirCon\"",
+   "correct_sql": "SELECT T2.feature_type_name FROM Other_Available_Features AS T1 JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code = T2.feature_type_code WHERE T1.feature_name = \"AirCon\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "which countries' tv channels are not playing any cartoon written by Todd Casey?",
+   "correct": false,
+   "model_sql": "SELECT country FROM TV_channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE written_by = \"Todd Casey\")",
+   "correct_sql": "SELECT country FROM TV_Channel EXCEPT SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id = T2.Channel WHERE T2.written_by = 'Todd Casey'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "what are the different names of the singers that have sales more than 300000?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT Name FROM singer WHERE Singer_ID IN (SELECT Singer_ID FROM song WHERE Sales > 300000)",
+   "correct_sql": "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T2.Sales > 300000",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the total number of singers?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM singer",
+   "correct_sql": "SELECT count(*) FROM singer",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the date and id of the transcript with the least number of results?",
+   "correct": true,
+   "model_sql": "SELECT T1.transcript_date , T1.transcript_id FROM Transcripts AS T1 JOIN Transcript_Contents AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id ORDER BY count(*) LIMIT 1",
+   "correct_sql": "SELECT T2.transcript_date , T1.transcript_id FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id = T2.transcript_id GROUP BY T1.transcript_id ORDER BY count(*) ASC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the contestant numbers and names, ordered by contestant name descending.",
+   "correct": true,
+   "model_sql": "SELECT contestant_number , contestant_name FROM CONTESTANTS ORDER BY contestant_name DESC",
+   "correct_sql": "SELECT contestant_number , contestant_name FROM contestants ORDER BY contestant_name DESC",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the last transcript release date?",
+   "correct": true,
+   "model_sql": "SELECT max(transcript_date) FROM Transcripts",
+   "correct_sql": "SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the name of the winner with the most rank points who participated in the Australian Open tournament?",
+   "correct": true,
+   "model_sql": "SELECT winner_name FROM matches WHERE tourney_name = \"Australian Open\" GROUP BY winner_name ORDER BY winner_rank_points DESC LIMIT 1",
+   "correct_sql": "SELECT winner_name FROM matches WHERE tourney_name = 'Australian Open' ORDER BY winner_rank_points DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which language is spoken by the largest number of countries?",
+   "correct": true,
+   "model_sql": "SELECT language FROM countrylanguage GROUP BY language ORDER BY COUNT(DISTINCT countrycode) DESC LIMIT 1",
+   "correct_sql": "SELECT LANGUAGE FROM countrylanguage GROUP BY LANGUAGE ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are flight numbers of flights arriving at Airport \"APG\"?",
+   "correct": true,
+   "model_sql": "SELECT FlightNo FROM flights WHERE DestAirport = \"APG\"",
+   "correct_sql": "SELECT FlightNo FROM FLIGHTS WHERE DestAirport = \"APG\"",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is all the information about hiring?",
+   "correct": true,
+   "model_sql": "SELECT * FROM hiring",
+   "correct_sql": "SELECT * FROM hiring",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What are the ids, version numbers, and type codes for each template?",
+   "correct": true,
+   "model_sql": "SELECT template_id , version_number , template_type_code FROM templates",
+   "correct_sql": "SELECT template_id , version_number , template_type_code FROM Templates",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Who is the earliest graduate of the school? List the first name, middle name and last name.",
+   "correct": true,
+   "model_sql": "SELECT first_name , middle_name , last_name FROM students ORDER BY date_left LIMIT 1",
+   "correct_sql": "SELECT first_name , middle_name , last_name FROM Students ORDER BY date_left ASC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "What is the horsepower of the car with the largest accelerate?",
+   "correct": true,
+   "model_sql": "SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1",
+   "correct_sql": "SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Show all paragraph ids and texts for the document with name 'Welcome to NY'.",
+   "correct": true,
+   "model_sql": "SELECT paragraph_id , paragraph_text FROM paragraphs WHERE document_id = (SELECT document_id FROM documents WHERE document_name = \"Welcome to NY\")",
+   "correct_sql": "SELECT T1.paragraph_id , T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id WHERE T2.Document_Name = 'Welcome to NY'",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Which template type code has most number of templates?",
+   "correct": true,
+   "model_sql": "SELECT template_type_code FROM templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1",
+   "correct_sql": "SELECT template_type_code FROM Templates GROUP BY template_type_code ORDER BY count(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "List the names of people that are not poker players.",
+   "correct": true,
+   "model_sql": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)",
+   "correct_sql": "SELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)",
+   "error": ""
+  },
+  {
+   "level": "spider",
+   "question": "Find the first name and country code of the player who did the most number of tours.",
+   "correct": false,
+   "model_sql": "SELECT first_name , country_code FROM players ORDER BY tours DESC LIMIT 1",
+   "correct_sql": "SELECT T1.country_code , T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id ORDER BY T2.tours DESC LIMIT 1",
+   "error": "no such column: tours"
+  },
+  {
+   "level": "spider",
+   "question": "How much does the car accelerate that makes amc hornet sportabout (sw)?",
+   "correct": false,
+   "model_sql": "SELECT T1.accelerate FROM cars_data AS T1 JOIN car_names AS T2 ON T1.id = T2.makeid WHERE T2.model = \"amc hornet sportabout (sw)\"",
+   "correct_sql": "SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id = T2.MakeId WHERE T2.Make = 'amc hornet sportabout (sw)';",
+   "error": ""
+  }
+ ]
+}

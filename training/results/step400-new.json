@@ -1,0 +1,490 @@
+{
+ "summary": {
+  "all": "42/60",
+  "reworded": "15/20",
+  "new_sql": "16/20",
+  "new_database": "11/20"
+ },
+ "answers": [
+  {
+   "level": "reworded",
+   "question": "hey can u tell me how many openings r there in Kenya",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Kenya'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Kenya'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "India me kitni internships hain?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'India' AND work_type = 'Intern'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'India' AND work_type = 'Intern'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "PhD walon ke liye sabse zyada jobs kis country me hain?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs WHERE qualification = 'PhD' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT country FROM jobs WHERE qualification = 'PhD' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Dentists aside, I only care about nurses. How many Registered Nurse posts are up?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE job_title = 'Registered Nurse'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE job_title = 'Registered Nurse'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "I just graduated and have zero experience. How many part-time gigs in Ireland would take me?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE min_experience = 0 AND work_type = 'Part-Time' AND country = 'Ireland'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE min_experience = 0 AND work_type = 'Part-Time' AND country = 'Ireland'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "whats the avg pay for a data enginer in japan",
+   "correct": true,
+   "model_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE job_title = 'Data Engineer' AND country = 'Japan'",
+   "correct_sql": "SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE job_title = 'Data Engineer' AND country = 'Japan'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "My friend wants to move to Oslo. Which firm there is hiring the most?",
+   "correct": true,
+   "model_sql": "SELECT company FROM jobs WHERE city = 'Oslo' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT company FROM jobs WHERE city = 'Oslo' GROUP BY company ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Rank-wise, which sector comes 4th if we go by number of openings on Monster?",
+   "correct": false,
+   "model_sql": "SELECT sector FROM jobs WHERE job_portal = 'Monster' GROUP BY sector ORDER BY COUNT(*) LIMIT 1 OFFSET 3",
+   "correct_sql": "SELECT sector FROM jobs WHERE job_portal = 'Monster' GROUP BY sector ORDER BY COUNT(*) DESC LIMIT 1 OFFSET 3",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Are there firms with nothing for PhD holders in Nepal? Give me just the count.",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE qualification = 'PhD' AND country = 'Nepal' AND job_title IS NULL",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs EXCEPT SELECT company FROM jobs WHERE country = 'Nepal' AND qualification = 'PhD')",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Tell me the busiest month ever for new Accountant postings",
+   "correct": true,
+   "model_sql": "SELECT substr(posting_date, 1, 7) FROM jobs WHERE job_title = 'Accountant' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT substr(posting_date, 1, 7) FROM jobs WHERE job_title = 'Accountant' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Out of every hundred Teacher openings, how many are contract based?",
+   "correct": true,
+   "model_sql": "SELECT 100.0 * SUM(work_type = 'Contract') / COUNT(*) FROM jobs WHERE job_title = 'Teacher'",
+   "correct_sql": "SELECT 100.0 * SUM(work_type = 'Contract') / COUNT(*) FROM jobs WHERE job_title = 'Teacher'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Is Glassdoor carrying more listings than Indeed? Show me by how many.",
+   "correct": true,
+   "model_sql": "SELECT SUM(job_portal = 'Glassdoor') - SUM(job_portal = 'Indeed') FROM jobs",
+   "correct_sql": "SELECT SUM(job_portal = 'Glassdoor') - SUM(job_portal = 'Indeed') FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "For every degree, name the title that shows up the most in Mexico",
+   "correct": true,
+   "model_sql": "SELECT qualification, job_title FROM (SELECT qualification, job_title, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs WHERE country = 'Mexico' GROUP BY qualification, job_title) WHERE r = 1",
+   "correct_sql": "SELECT qualification, job_title FROM (SELECT qualification, job_title, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs WHERE country = 'Mexico' GROUP BY qualification, job_title) WHERE r = 1",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Which titles pay better than a Teacher does, on average?",
+   "correct": false,
+   "model_sql": "SELECT job_title FROM jobs WHERE salary_max > (SELECT salary_max FROM jobs WHERE job_title = 'Teacher' GROUP BY job_title HAVING COUNT(*) > 0) GROUP BY job_title ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 10",
+   "correct_sql": "SELECT job_title FROM jobs GROUP BY job_title HAVING AVG((salary_min + salary_max) / 2.0) > (SELECT AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE job_title = 'Teacher')",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Number of employers advertising an Architect role in Egypt as well as in Greece",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE job_title = 'Architect' AND country = 'Egypt' INTERSECT SELECT COUNT(*) FROM jobs WHERE job_title = 'Architect' AND country = 'Greece'",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Architect' AND country = 'Egypt' INTERSECT SELECT company FROM jobs WHERE job_title = 'Architect' AND country = 'Greece')",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "If I pick a typical city, how many MBA openings should I expect to see there?",
+   "correct": true,
+   "model_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM jobs WHERE qualification = 'MBA' GROUP BY city)",
+   "correct_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM jobs WHERE qualification = 'MBA' GROUP BY city)",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "How crowded was Christmas Day 2022 for new posts?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date = '2022-12-25'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date = '2022-12-25'",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "How many nations have under 7400 openings?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT country FROM jobs GROUP BY country HAVING COUNT(*) < 7400)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT country FROM jobs GROUP BY country HAVING COUNT(*) < 7400)",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Which boss runs the company with the most ads? Skip the ones we don't know.",
+   "correct": true,
+   "model_sql": "SELECT company_ceo FROM jobs WHERE company_ceo != 'Unknown' GROUP BY company_ceo ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT company_ceo FROM jobs WHERE company_ceo != 'Unknown' GROUP BY company_ceo ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "reworded",
+   "question": "Openings whose pay beats what their own sector normally pays: how many?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE salary_max > (SELECT AVG(salary_max) FROM jobs WHERE sector = jobs.sector)",
+   "correct_sql": "SELECT COUNT(*) FROM jobs JOIN (SELECT sector AS g, AVG((salary_min + salary_max) / 2.0) AS a FROM jobs GROUP BY sector) ON sector = g WHERE (salary_min + salary_max) / 2.0 > a",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many jobs have a job title containing the word Engineer?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE job_title LIKE '%Engineer%'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE job_title LIKE '%Engineer%'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many jobs do not mention communication in the skills?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE skills NOT LIKE '%communication%'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE skills NOT LIKE '%communication%'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "Group jobs into small (company size under 50000), medium (50000 to 99999) and large (100000 or more) and count each group",
+   "correct": false,
+   "model_sql": "SELECT CASE WHEN company_size < 50000 THEN 'Small' WHEN company_size < 100000 THEN 'Medium' ELSE 'Large' END, COUNT(*) FROM jobs GROUP BY 1",
+   "correct_sql": "SELECT CASE WHEN company_size < 50000 THEN 'small' WHEN company_size < 100000 THEN 'medium' ELSE 'large' END, COUNT(*) FROM jobs GROUP BY 1",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "What are the 3 most common job titles in each work type?",
+   "correct": true,
+   "model_sql": "SELECT work_type, job_title FROM (SELECT work_type, job_title, ROW_NUMBER() OVER (PARTITION BY work_type ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY work_type, job_title) WHERE r <= 3",
+   "correct_sql": "SELECT work_type, job_title FROM (SELECT work_type, job_title, ROW_NUMBER() OVER (PARTITION BY work_type ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY work_type, job_title) WHERE r <= 3",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "Which job title is the second most common in each qualification?",
+   "correct": true,
+   "model_sql": "SELECT qualification, job_title FROM (SELECT qualification, job_title, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY qualification, job_title) WHERE r = 2",
+   "correct_sql": "SELECT qualification, job_title FROM (SELECT qualification, job_title, ROW_NUMBER() OVER (PARTITION BY qualification ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY qualification, job_title) WHERE r = 2",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many jobs were posted on a Sunday?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE strftime('%w', posting_date) = '0'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE strftime('%w', posting_date) = '0'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many days are there between the first and the last posting?",
+   "correct": true,
+   "model_sql": "SELECT julianday(MAX(posting_date)) - julianday(MIN(posting_date)) FROM jobs",
+   "correct_sql": "SELECT julianday(MAX(posting_date)) - julianday(MIN(posting_date)) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many jobs are either in France or need an MBA?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'France' OR qualification = 'MBA'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'France' OR qualification = 'MBA'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "Which country is the furthest north, going by latitude?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs ORDER BY latitude DESC LIMIT 1",
+   "correct_sql": "SELECT country FROM jobs ORDER BY latitude DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many countries lie south of the equator?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country LIKE '%S%' AND country NOT LIKE '%N%'",
+   "correct_sql": "SELECT COUNT(DISTINCT country) FROM jobs WHERE latitude < 0",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "What is the average salary in India, rounded to the nearest whole number?",
+   "correct": true,
+   "model_sql": "SELECT ROUND(AVG((salary_min + salary_max) / 2.0)) FROM jobs WHERE country = 'India'",
+   "correct_sql": "SELECT ROUND(AVG((salary_min + salary_max) / 2.0)) FROM jobs WHERE country = 'India'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "What is the average width of the experience range, meaning maximum minus minimum experience?",
+   "correct": true,
+   "model_sql": "SELECT AVG(max_experience - min_experience) FROM jobs",
+   "correct_sql": "SELECT AVG(max_experience - min_experience) FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "Which country name is the longest?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs ORDER BY LENGTH(country) DESC LIMIT 1",
+   "correct_sql": "SELECT country FROM jobs ORDER BY LENGTH(country) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many companies have a name starting with the letter A?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE company LIKE 'A%'",
+   "correct_sql": "SELECT COUNT(DISTINCT company) FROM jobs WHERE company LIKE 'A%'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many jobs ask for both Python and SQL in the skills?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE skills LIKE '%Python%' AND skills LIKE '%SQL%'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE skills LIKE '%Python%' AND skills LIKE '%SQL%'",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "What is the ratio of internships to full-time jobs?",
+   "correct": true,
+   "model_sql": "SELECT 1.0 * SUM(work_type = 'Intern') / SUM(work_type = 'Full-Time') FROM jobs",
+   "correct_sql": "SELECT 1.0 * SUM(work_type = 'Intern') / SUM(work_type = 'Full-Time') FROM jobs",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "How many job titles have more than 12000 jobs and at least 3 different roles?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT job_title FROM jobs GROUP BY job_title HAVING COUNT(*) > 12000 AND COUNT(DISTINCT role) >= 3)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT job_title FROM jobs GROUP BY job_title HAVING COUNT(*) > 12000 AND COUNT(DISTINCT role) >= 3)",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "Show the running total of postings by month",
+   "correct": true,
+   "model_sql": "SELECT month, SUM(n) OVER (ORDER BY month) FROM (SELECT substr(posting_date, 1, 7) AS month, COUNT(*) AS n FROM jobs GROUP BY 1)",
+   "correct_sql": "SELECT m, SUM(n) OVER (ORDER BY m) FROM (SELECT substr(posting_date, 1, 7) AS m, COUNT(*) AS n FROM jobs GROUP BY 1)",
+   "error": ""
+  },
+  {
+   "level": "new_sql",
+   "question": "For each year, what share of the jobs in percent were internships?",
+   "correct": false,
+   "model_sql": "SELECT year, 100.0 * SUM(work_type = 'Intern') / COUNT(*) FROM jobs GROUP BY year",
+   "correct_sql": "SELECT substr(posting_date, 1, 4), 100.0 * SUM(work_type = 'Intern') / COUNT(*) FROM jobs GROUP BY 1",
+   "error": "no such column: year"
+  },
+  {
+   "level": "new_sql",
+   "question": "What is the gap between the highest and the lowest country average salary?",
+   "correct": true,
+   "model_sql": "SELECT MAX(x) - MIN(x) FROM (SELECT AVG((salary_min + salary_max) / 2.0) AS x FROM jobs GROUP BY country)",
+   "correct_sql": "SELECT MAX(a) - MIN(a) FROM (SELECT AVG((salary_min + salary_max) / 2.0) AS a FROM jobs GROUP BY country)",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "How many stations are in Pune?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM stations WHERE city = 'Pune'",
+   "correct_sql": "SELECT COUNT(*) FROM stations WHERE city = 'Pune'",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "What is the total cost of all charges by drivers of Tata cars?",
+   "correct": true,
+   "model_sql": "SELECT SUM(c.cost) FROM charges c JOIN drivers d ON c.driver_id = d.driver_id WHERE d.car_brand = 'Tata'",
+   "correct_sql": "SELECT SUM(c.cost) FROM charges c JOIN drivers d ON c.driver_id = d.driver_id WHERE d.car_brand = 'Tata'",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "Which station sold the most energy?",
+   "correct": false,
+   "model_sql": "SELECT s.name FROM stations s JOIN charges c ON s.station_id = c.charger_id GROUP BY s.name ORDER BY SUM(c.energy_kwh) DESC LIMIT 1",
+   "correct_sql": "SELECT s.name FROM charges c JOIN chargers h ON c.charger_id = h.charger_id JOIN stations s ON h.station_id = s.station_id GROUP BY s.station_id ORDER BY SUM(c.energy_kwh) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "List the names of drivers who have never charged",
+   "correct": true,
+   "model_sql": "SELECT name FROM drivers WHERE driver_id NOT IN (SELECT driver_id FROM charges)",
+   "correct_sql": "SELECT name FROM drivers WHERE driver_id NOT IN (SELECT driver_id FROM charges)",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "Which stations have no chargers?",
+   "correct": false,
+   "model_sql": "SELECT station_id , name FROM stations WHERE station_id NOT IN (SELECT charger_id FROM chargers)",
+   "correct_sql": "SELECT name FROM stations WHERE station_id NOT IN (SELECT station_id FROM chargers)",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "What is the average charging time in minutes for each plug type?",
+   "correct": false,
+   "model_sql": "SELECT plug_type, AVG(minutes) AS average_charging_time FROM charges GROUP BY plug_type",
+   "correct_sql": "SELECT h.plug_type, AVG(c.minutes) FROM charges c JOIN chargers h ON c.charger_id = h.charger_id GROUP BY h.plug_type",
+   "error": "no such column: plug_type"
+  },
+  {
+   "level": "new_database",
+   "question": "How many chargers does each station have? Include stations with zero chargers.",
+   "correct": true,
+   "model_sql": "SELECT s.name, COUNT(c.charger_id) AS charger_count FROM stations s LEFT JOIN chargers c ON s.station_id = c.station_id GROUP BY s.name, s.station_id",
+   "correct_sql": "SELECT s.name, COUNT(h.charger_id) FROM stations s LEFT JOIN chargers h ON h.station_id = s.station_id GROUP BY s.station_id",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "Which driver spent the most money?",
+   "correct": false,
+   "model_sql": "SELECT d.name FROM drivers d JOIN charges c ON d.driver_id = c.driver_id ORDER BY c.cost DESC LIMIT 1",
+   "correct_sql": "SELECT d.name FROM charges c JOIN drivers d ON c.driver_id = d.driver_id GROUP BY d.driver_id ORDER BY SUM(c.cost) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "How many charges took place outside the driver's home city?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM charges c JOIN drivers d ON c.driver_id = d.driver_id WHERE c.charger_id IS NOT NULL AND c.driver_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS NOT NULL AND c.charger_id IS NOT NULL AND c.started_at IS NOT NULL AND c.minutes IS NOT NULL AND c.energy_kwh IS NOT NULL AND c.cost IS NOT NULL AND c.driver_id IS",
+   "correct_sql": "SELECT COUNT(*) FROM charges c JOIN chargers h ON c.charger_id = h.charger_id JOIN stations s ON h.station_id = s.station_id JOIN drivers d ON c.driver_id = d.driver_id WHERE d.home_city != s.city",
+   "error": "incomplete input"
+  },
+  {
+   "level": "new_database",
+   "question": "Which car brand has the highest average energy per charge?",
+   "correct": true,
+   "model_sql": "SELECT car_brand FROM drivers JOIN charges ON drivers.driver_id = charges.driver_id GROUP BY car_brand ORDER BY AVG(energy_kwh) DESC LIMIT 1",
+   "correct_sql": "SELECT d.car_brand FROM charges c JOIN drivers d ON c.driver_id = d.driver_id GROUP BY d.car_brand ORDER BY AVG(c.energy_kwh) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "How many charges started in March 2025?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM charges WHERE started_at LIKE '2025-03%'",
+   "correct_sql": "SELECT COUNT(*) FROM charges WHERE started_at LIKE '2025-03%'",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "Which stations have both CCS and CHAdeMO plugs?",
+   "correct": false,
+   "model_sql": "SELECT station.name FROM stations JOIN chargers ON stations.station_id = chargers.station_id WHERE plug_type = 'CCS' INTERSECT SELECT station.name FROM stations JOIN chargers ON stations.station_id = chargers.station_id WHERE plug_type = 'CHAdeMO'",
+   "correct_sql": "SELECT s.name FROM stations s JOIN chargers h ON h.station_id = s.station_id WHERE h.plug_type IN ('CCS', 'CHAdeMO') GROUP BY s.station_id HAVING COUNT(DISTINCT h.plug_type) = 2",
+   "error": "no such column: station.name"
+  },
+  {
+   "level": "new_database",
+   "question": "What is the most powerful charger's power in each city?",
+   "correct": true,
+   "model_sql": "SELECT city , MAX(power_kw) FROM chargers AS T1 JOIN stations AS T2 ON T1.station_id = T2.station_id GROUP BY city",
+   "correct_sql": "SELECT s.city, MAX(h.power_kw) FROM stations s JOIN chargers h ON h.station_id = s.station_id GROUP BY s.city",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "How many drivers have charged more than 10 times?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM drivers WHERE driver_id IN (SELECT driver_id FROM charges GROUP BY driver_id HAVING COUNT(*) > 10)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT driver_id FROM charges GROUP BY driver_id HAVING COUNT(*) > 10)",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "What percentage of charges lasted longer than one hour?",
+   "correct": false,
+   "model_sql": "SELECT 100.0 * SUM(minutes) > 60 FROM charges",
+   "correct_sql": "SELECT 100.0 * SUM(minutes > 60) / COUNT(*) FROM charges",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "What is the average cost per kWh across all charges, as total cost divided by total energy?",
+   "correct": true,
+   "model_sql": "SELECT SUM(cost) / SUM(energy_kwh) FROM charges",
+   "correct_sql": "SELECT SUM(cost) / SUM(energy_kwh) FROM charges",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "Which station in each city earned the most money?",
+   "correct": false,
+   "model_sql": "SELECT city , station FROM stations AS T1 JOIN charges AS T2 ON T1.station_id = T2.charger_id GROUP BY city ORDER BY sum(T2.cost) DESC LIMIT 1",
+   "correct_sql": "SELECT city, name FROM (SELECT s.city, s.name, ROW_NUMBER() OVER (PARTITION BY s.city ORDER BY SUM(c.cost) DESC) AS r FROM charges c JOIN chargers h ON c.charger_id = h.charger_id JOIN stations s ON h.station_id = s.station_id GROUP BY s.station_id) WHERE r = 1",
+   "error": "no such column: station"
+  },
+  {
+   "level": "new_database",
+   "question": "Which drivers have charged in at least 5 different cities?",
+   "correct": false,
+   "model_sql": "SELECT d.name FROM drivers d JOIN charges c ON d.driver_id = c.driver_id JOIN stations s ON c.charger_id = c.station_id GROUP BY d.driver_id, d.name HAVING COUNT(DISTINCT s.city) >= 5",
+   "correct_sql": "SELECT d.name FROM charges c JOIN chargers h ON c.charger_id = h.charger_id JOIN stations s ON h.station_id = s.station_id JOIN drivers d ON c.driver_id = d.driver_id GROUP BY d.driver_id HAVING COUNT(DISTINCT s.city) >= 5",
+   "error": "no such column: c.station_id"
+  },
+  {
+   "level": "new_database",
+   "question": "How many charges cost more than the average charge?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM charges WHERE cost > (SELECT AVG(cost) FROM charges)",
+   "correct_sql": "SELECT COUNT(*) FROM charges WHERE cost > (SELECT AVG(cost) FROM charges)",
+   "error": ""
+  },
+  {
+   "level": "new_database",
+   "question": "What was the total income of stations opened before 2024?",
+   "correct": true,
+   "model_sql": "SELECT sum(c.cost) FROM charges c JOIN chargers ch ON c.charger_id = ch.charger_id JOIN stations s ON ch.station_id = s.station_id WHERE s.opened_on < '2024-01-01'",
+   "correct_sql": "SELECT SUM(c.cost) FROM charges c JOIN chargers h ON c.charger_id = h.charger_id JOIN stations s ON h.station_id = s.station_id WHERE s.opened_on < '2024-01-01'",
+   "error": ""
+  }
+ ]
+}

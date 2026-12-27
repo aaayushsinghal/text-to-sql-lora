@@ -1,0 +1,530 @@
+{
+ "summary": {
+  "all": "40/65",
+  "jobs": "18/25",
+  "farms": "10/20",
+  "podcasts": "12/20"
+ },
+ "answers": [
+  {
+   "level": "jobs",
+   "question": "yo how many jobs r on Snagajob for Paralegals",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE job_portal = 'Snagajob' AND job_title = 'Paralegal'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE job_portal = 'Snagajob' AND job_title = 'Paralegal'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Germany me ladkiyon ke liye kitni full-time jobs hain?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Germany' AND gender_preference = 'Female' AND work_type = 'Full-Time'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE country = 'Germany' AND gender_preference = 'Female' AND work_type = 'Full-Time'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Kis sector ki average salary sabse kam hai?",
+   "correct": true,
+   "model_sql": "SELECT sector FROM jobs GROUP BY sector ORDER BY AVG((salary_min + salary_max) / 2.0) LIMIT 1",
+   "correct_sql": "SELECT sector FROM jobs GROUP BY sector ORDER BY AVG((salary_min + salary_max) / 2.0) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "I hold an MCA and have 6 years behind me. How many openings in Singapore fit me?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE qualification = 'MCA' AND min_experience <= 6 AND max_experience >= 6 AND country = 'Singapore'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE qualification = 'MCA' AND country = 'Singapore' AND min_experience <= 6 AND max_experience >= 6",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Put the work types in order from most to least openings",
+   "correct": true,
+   "model_sql": "SELECT work_type FROM jobs GROUP BY work_type ORDER BY COUNT(*) DESC",
+   "correct_sql": "SELECT work_type FROM jobs GROUP BY work_type ORDER BY COUNT(*) DESC",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Which employers have nothing at all for Teachers in Peru? A count is enough.",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs EXCEPT SELECT company FROM jobs WHERE job_title = 'Teachers' AND country = 'Peru')",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs EXCEPT SELECT company FROM jobs WHERE job_title = 'Teacher' AND country = 'Peru')",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many firms recruit Accountants in Norway and in Sweden too?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Accountant' AND country = 'Norway' INTERSECT SELECT company FROM jobs WHERE job_title = 'Accountant' AND country = 'Sweden')",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE job_title = 'Accountant' AND country = 'Norway' INTERSECT SELECT company FROM jobs WHERE job_title = 'Accountant' AND country = 'Sweden')",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "What does the best paid Psychologist listing offer at the top end?",
+   "correct": true,
+   "model_sql": "SELECT MAX(salary_max) FROM jobs WHERE job_title = 'Psychologist'",
+   "correct_sql": "SELECT MAX(salary_max) FROM jobs WHERE job_title = 'Psychologist'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "In which country do Civil Engineers earn the most on average?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs WHERE job_title = 'Civil Engineer' GROUP BY country ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1",
+   "correct_sql": "SELECT country FROM jobs WHERE job_title = 'Civil Engineer' GROUP BY country ORDER BY AVG((salary_min + salary_max) / 2.0) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many states are company head offices spread over, not counting unknown?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company_state FROM jobs WHERE company_state != 'Unknown' GROUP BY company_state HAVING COUNT(DISTINCT company_state) > 1)",
+   "correct_sql": "SELECT COUNT(DISTINCT company_state) FROM jobs WHERE company_state != 'Unknown'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "What share of all openings, in percent, sits in the five biggest sectors by number of openings?",
+   "correct": false,
+   "model_sql": "SELECT 100.0 * SUM(sector = sector) / COUNT(*) FROM (SELECT sector FROM jobs GROUP BY sector ORDER BY COUNT(*) DESC LIMIT 5)",
+   "correct_sql": "SELECT 100.0 * COUNT(*) / (SELECT COUNT(*) FROM jobs) FROM jobs WHERE sector IN (SELECT sector FROM jobs GROUP BY sector ORDER BY COUNT(*) DESC LIMIT 5)",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many openings appeared in the first week of January 2023, from the 1st to the 7th?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date >= '2023-01-01' AND posting_date < '2023-01-08'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date BETWEEN '2023-01-01' AND '2023-01-07'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Which cities start with the letter Z?",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT city FROM jobs WHERE city LIKE 'Z%'",
+   "correct_sql": "SELECT DISTINCT city FROM jobs WHERE city LIKE 'Z%'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many companies own a website address that ends in .org?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT company FROM jobs WHERE company_website LIKE '%.org')",
+   "correct_sql": "SELECT COUNT(DISTINCT company) FROM jobs WHERE company_website LIKE '%.org'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "On which single day were the most jobs posted?",
+   "correct": true,
+   "model_sql": "SELECT substr(posting_date, 1, 10) FROM jobs GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT posting_date FROM jobs GROUP BY posting_date ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many jobs have a maximum salary that is at least double the minimum salary?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE salary_max >= 2.0 * salary_min",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE salary_max >= 2 * salary_min",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Is the average salary higher for interns or for contract workers? Give me the average for both.",
+   "correct": true,
+   "model_sql": "SELECT work_type, AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE work_type = 'Intern' GROUP BY work_type UNION SELECT work_type, AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE work_type = 'Contract' GROUP BY work_type",
+   "correct_sql": "SELECT work_type, AVG((salary_min + salary_max) / 2.0) FROM jobs WHERE work_type IN ('Intern', 'Contract') GROUP BY work_type",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Leaving out every title with the word Manager in it, how many job titles are there?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM (SELECT job_title FROM jobs WHERE job_title NOT LIKE '%Manager%')",
+   "correct_sql": "SELECT COUNT(DISTINCT job_title) FROM jobs WHERE job_title NOT LIKE '%Manager%'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "What is the average number of different sectors that hire in a country?",
+   "correct": false,
+   "model_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM (SELECT DISTINCT sector FROM jobs GROUP BY country))",
+   "correct_sql": "SELECT AVG(n) FROM (SELECT COUNT(DISTINCT sector) AS n FROM jobs GROUP BY country)",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many jobs were posted in the second half of 2022?",
+   "correct": false,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date LIKE '2022-06%'",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE posting_date BETWEEN '2022-07-01' AND '2022-12-31'",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Which countries have more PhD openings than India does?",
+   "correct": true,
+   "model_sql": "SELECT country FROM jobs WHERE qualification = 'PhD' GROUP BY country HAVING COUNT(*) > (SELECT COUNT(*) FROM jobs WHERE qualification = 'PhD' AND country = 'India')",
+   "correct_sql": "SELECT country FROM jobs WHERE qualification = 'PhD' GROUP BY country HAVING COUNT(*) > (SELECT COUNT(*) FROM jobs WHERE qualification = 'PhD' AND country = 'India')",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many jobs are in the same city as the company's head office?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE city = company_city",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE city = company_city",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Name the job title with the fewest listings on Dice",
+   "correct": true,
+   "model_sql": "SELECT job_title FROM jobs WHERE job_portal = 'Dice' GROUP BY job_title ORDER BY COUNT(*) LIMIT 1",
+   "correct_sql": "SELECT job_title FROM jobs WHERE job_portal = 'Dice' GROUP BY job_title ORDER BY COUNT(*) LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "How many jobs pay at least 60000 at the bottom and at most 90000 at the top?",
+   "correct": true,
+   "model_sql": "SELECT COUNT(*) FROM jobs WHERE salary_min >= 60000 AND salary_max <= 90000",
+   "correct_sql": "SELECT COUNT(*) FROM jobs WHERE salary_min >= 60000 AND salary_max <= 90000",
+   "error": ""
+  },
+  {
+   "level": "jobs",
+   "question": "Per gender preference, which country has the most openings?",
+   "correct": true,
+   "model_sql": "SELECT gender_preference, country FROM (SELECT gender_preference, country, ROW_NUMBER() OVER (PARTITION BY gender_preference ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY gender_preference, country) WHERE r = 1",
+   "correct_sql": "SELECT gender_preference, country FROM (SELECT gender_preference, country, ROW_NUMBER() OVER (PARTITION BY gender_preference ORDER BY COUNT(*) DESC) AS r FROM jobs GROUP BY gender_preference, country) WHERE r = 1",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "How many organic farms are there?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM farms WHERE organic = 'Yes'",
+   "correct_sql": "SELECT COUNT(*) FROM farms WHERE organic = 'Yes'",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Which crop was harvested in the largest total quantity?",
+   "correct": false,
+   "model_sql": "SELECT name FROM crops ORDER BY sum(quantity_kg) DESC LIMIT 1",
+   "correct_sql": "SELECT c.name FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id GROUP BY c.crop_id ORDER BY SUM(h.quantity_kg) DESC LIMIT 1",
+   "error": "no such column: quantity_kg"
+  },
+  {
+   "level": "farms",
+   "question": "Give the names of farms that have never harvested anything",
+   "correct": true,
+   "model_sql": "SELECT name FROM farms WHERE farm_id NOT IN (SELECT farm_id FROM harvests)",
+   "correct_sql": "SELECT name FROM farms WHERE farm_id NOT IN (SELECT farm_id FROM harvests)",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Which buyer spent the most money in total?",
+   "correct": false,
+   "model_sql": "SELECT name FROM buyers ORDER BY sum(sold_kg * price_per_kg) DESC LIMIT 1",
+   "correct_sql": "SELECT b.name FROM sales s JOIN harvests h ON s.harvest_id = h.harvest_id JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id JOIN buyers b ON s.buyer_id = b.buyer_id GROUP BY b.buyer_id ORDER BY SUM(s.sold_kg * s.price_per_kg) DESC LIMIT 1",
+   "error": "no such column: sold_kg"
+  },
+  {
+   "level": "farms",
+   "question": "What is the total income of each farm?",
+   "correct": false,
+   "model_sql": "SELECT farm_id , sum(sold_kg * price_per_kg) FROM sales AS T1 JOIN harvests AS T2 ON T1.harvest_id = T2.harvest_id GROUP BY farm_id",
+   "correct_sql": "SELECT f.name, SUM(s.sold_kg * s.price_per_kg) FROM sales s JOIN harvests h ON s.harvest_id = h.harvest_id JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id JOIN buyers b ON s.buyer_id = b.buyer_id GROUP BY f.farm_id",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "What is the average harvest quantity for each season?",
+   "correct": true,
+   "model_sql": "SELECT avg(quantity_kg) , season FROM harvests AS T1 JOIN crops AS T2 ON T1.crop_id = T2.crop_id GROUP BY season",
+   "correct_sql": "SELECT c.season, AVG(h.quantity_kg) FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id GROUP BY c.season",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "How many different crops does each farm grow? Show the farm names.",
+   "correct": true,
+   "model_sql": "SELECT count(DISTINCT crop_id) , name FROM harvests AS T1 JOIN farms AS T2 ON T1.farm_id = T2.farm_id GROUP BY T2.name",
+   "correct_sql": "SELECT f.name, COUNT(DISTINCT h.crop_id) FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id GROUP BY f.farm_id",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Which farms have harvested both Rice and Wheat?",
+   "correct": false,
+   "model_sql": "SELECT farm_id FROM harvests WHERE crop_id = 1 INTERSECT SELECT farm_id FROM harvests WHERE crop_id = 2",
+   "correct_sql": "SELECT f.name FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id WHERE c.name IN ('Rice', 'Wheat') GROUP BY f.farm_id HAVING COUNT(DISTINCT c.name) = 2",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "How many harvests happened in April 2025?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM harvests WHERE harvested_on LIKE '2025-04%'",
+   "correct_sql": "SELECT COUNT(*) FROM harvests WHERE harvested_on LIKE '2025-04%'",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Which village has the largest total farm area?",
+   "correct": false,
+   "model_sql": "SELECT village FROM farms GROUP BY village ORDER BY area_acres DESC LIMIT 1",
+   "correct_sql": "SELECT village FROM farms GROUP BY village ORDER BY SUM(area_acres) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "List the buyers who have not bought anything",
+   "correct": true,
+   "model_sql": "SELECT name FROM buyers WHERE buyer_id NOT IN (SELECT buyer_id FROM sales)",
+   "correct_sql": "SELECT name FROM buyers WHERE buyer_id NOT IN (SELECT buyer_id FROM sales)",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "What percentage of the harvested kilograms came from organic farms?",
+   "correct": false,
+   "model_sql": "SELECT 100.0 * SUM(organic = 'Yes') / COUNT(*) FROM farms",
+   "correct_sql": "SELECT 100.0 * SUM(CASE WHEN f.organic = 'Yes' THEN h.quantity_kg ELSE 0 END) / SUM(h.quantity_kg) FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Who buys Mango? List each buyer once.",
+   "correct": true,
+   "model_sql": "SELECT DISTINCT T1.name FROM buyers AS T1 JOIN sales AS T2 ON T1.buyer_id = T2.buyer_id JOIN harvests AS T3 ON T2.harvest_id = T3.harvest_id JOIN crops AS T4 ON T3.crop_id = T4.crop_id WHERE T4.name = \"Mango\"",
+   "correct_sql": "SELECT DISTINCT b.name FROM sales s JOIN harvests h ON s.harvest_id = h.harvest_id JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id JOIN buyers b ON s.buyer_id = b.buyer_id WHERE c.name = 'Mango'",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "What is the highest price per kg ever paid for Rice?",
+   "correct": true,
+   "model_sql": "SELECT max(price_per_kg) FROM sales AS T1 JOIN harvests AS T2 ON T1.harvest_id = T2.harvest_id JOIN crops AS T3 ON T2.crop_id = T3.crop_id WHERE T3.name = \"Rice\"",
+   "correct_sql": "SELECT MAX(s.price_per_kg) FROM sales s JOIN harvests h ON s.harvest_id = h.harvest_id JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id JOIN buyers b ON s.buyer_id = b.buyer_id WHERE c.name = 'Rice'",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "Which farms are bigger than the average farm?",
+   "correct": true,
+   "model_sql": "SELECT name FROM farms WHERE area_acres > (SELECT avg(area_acres) FROM farms)",
+   "correct_sql": "SELECT name FROM farms WHERE area_acres > (SELECT AVG(area_acres) FROM farms)",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "How many buyers bought from more than 5 different farms?",
+   "correct": false,
+   "model_sql": "SELECT count(*) FROM (SELECT buyer_id FROM sales JOIN harvests ON harvest_id = harvest_id GROUP BY buyer_id HAVING count(DISTINCT farm_id) > 5)",
+   "correct_sql": "SELECT COUNT(*) FROM (SELECT b.buyer_id FROM sales s JOIN harvests h ON s.harvest_id = h.harvest_id JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id JOIN buyers b ON s.buyer_id = b.buyer_id GROUP BY b.buyer_id HAVING COUNT(DISTINCT f.farm_id) > 5)",
+   "error": "ambiguous column name: harvest_id"
+  },
+  {
+   "level": "farms",
+   "question": "How many kilograms did buyers from Nagpur buy in total?",
+   "correct": true,
+   "model_sql": "SELECT sum(sold_kg) FROM sales AS T1 JOIN harvests AS T2 ON T1.harvest_id = T2.harvest_id JOIN buyers AS T3 ON T1.buyer_id = T3.buyer_id WHERE T3.city = \"Nagpur\"",
+   "correct_sql": "SELECT SUM(s.sold_kg) FROM sales s JOIN buyers b ON s.buyer_id = b.buyer_id WHERE b.city = 'Nagpur'",
+   "error": ""
+  },
+  {
+   "level": "farms",
+   "question": "For each village, which farm harvested the most kilograms?",
+   "correct": false,
+   "model_sql": "SELECT village , farm_id FROM harvests AS T1 JOIN farms AS T2 ON T1.farm_id = T2.farm_id GROUP BY village ORDER BY sum(quantity_kg) DESC LIMIT 1",
+   "correct_sql": "SELECT village, name FROM (SELECT f.village, f.name, ROW_NUMBER() OVER (PARTITION BY f.village ORDER BY SUM(h.quantity_kg) DESC) AS r FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id GROUP BY f.farm_id) WHERE r = 1",
+   "error": "ambiguous column name: farm_id"
+  },
+  {
+   "level": "farms",
+   "question": "What is the second most harvested crop by number of harvests?",
+   "correct": false,
+   "model_sql": "SELECT name FROM crops ORDER BY COUNT(*) DESC LIMIT 1 OFFSET 1",
+   "correct_sql": "SELECT c.name FROM harvests h JOIN farms f ON h.farm_id = f.farm_id JOIN crops c ON h.crop_id = c.crop_id GROUP BY c.crop_id ORDER BY COUNT(*) DESC LIMIT 1 OFFSET 1",
+   "error": "misuse of aggregate: COUNT()"
+  },
+  {
+   "level": "farms",
+   "question": "How much harvest is still unsold? Give the total kilograms harvested minus the total kilograms sold.",
+   "correct": false,
+   "model_sql": "SELECT sum(harvests.quantity_kg) - sum(sales.sold_kg) FROM harvests AS T1 JOIN sales AS T2 ON T1.harvest_id = T2.harvest_id",
+   "correct_sql": "SELECT (SELECT SUM(quantity_kg) FROM harvests) - (SELECT SUM(sold_kg) FROM sales)",
+   "error": "no such column: sales.sold_kg"
+  },
+  {
+   "level": "podcasts",
+   "question": "How many premium listeners are there?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM listeners WHERE premium = 1",
+   "correct_sql": "SELECT COUNT(*) FROM listeners WHERE premium = 1",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which show has the most plays?",
+   "correct": false,
+   "model_sql": "SELECT show_id FROM plays GROUP BY show_id ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT s.title FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id GROUP BY s.show_id ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": "no such column: show_id"
+  },
+  {
+   "level": "podcasts",
+   "question": "What is the average rating of each show?",
+   "correct": false,
+   "model_sql": "SELECT avg(rating) , show_id FROM plays AS T1 JOIN episodes AS T2 ON T1.episode_id = T2.episode_id GROUP BY show_id",
+   "correct_sql": "SELECT s.title, AVG(p.rating) FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id GROUP BY s.show_id",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which hosts do not have a show?",
+   "correct": true,
+   "model_sql": "SELECT name FROM hosts WHERE host_id NOT IN (SELECT host_id FROM shows)",
+   "correct_sql": "SELECT name FROM hosts WHERE host_id NOT IN (SELECT host_id FROM shows)",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "How many plays were left without a rating?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM plays WHERE rating IS NULL",
+   "correct_sql": "SELECT COUNT(*) FROM plays WHERE rating IS NULL",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "What is the longest episode? Give its title.",
+   "correct": true,
+   "model_sql": "SELECT title FROM episodes ORDER BY length_minutes DESC LIMIT 1",
+   "correct_sql": "SELECT title FROM episodes ORDER BY length_minutes DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "How many episodes were released in each year?",
+   "correct": false,
+   "model_sql": "SELECT released_on , COUNT(*) FROM episodes GROUP BY released_on",
+   "correct_sql": "SELECT substr(released_on, 1, 4), COUNT(*) FROM episodes GROUP BY 1",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which topic is heard for the most minutes in total?",
+   "correct": false,
+   "model_sql": "SELECT topic FROM shows GROUP BY topic ORDER BY sum(minutes_heard) DESC LIMIT 1",
+   "correct_sql": "SELECT s.topic FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id GROUP BY s.topic ORDER BY SUM(p.minutes_heard) DESC LIMIT 1",
+   "error": "no such column: minutes_heard"
+  },
+  {
+   "level": "podcasts",
+   "question": "How many plays did listeners finish, meaning they heard the full length of the episode?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM plays AS T1 JOIN episodes AS T2 ON T1.episode_id = T2.episode_id WHERE T1.minutes_heard = T2.length_minutes",
+   "correct_sql": "SELECT COUNT(*) FROM plays p JOIN episodes e ON p.episode_id = e.episode_id WHERE p.minutes_heard >= e.length_minutes",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Show each host's name with the number of shows they have, including hosts with none",
+   "correct": false,
+   "model_sql": "SELECT name , COUNT(*) FROM hosts AS T1 JOIN shows AS T2 ON T1.host_id = T2.host_id GROUP BY T1.name",
+   "correct_sql": "SELECT h.name, COUNT(s.show_id) FROM hosts h LEFT JOIN shows s ON s.host_id = h.host_id GROUP BY h.host_id",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "How many listeners never played anything?",
+   "correct": true,
+   "model_sql": "SELECT count(*) FROM listeners WHERE listener_id NOT IN (SELECT listener_id FROM plays)",
+   "correct_sql": "SELECT COUNT(*) FROM listeners WHERE listener_id NOT IN (SELECT listener_id FROM plays)",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Do premium listeners hear more minutes per play than free ones? Give the average for each group.",
+   "correct": true,
+   "model_sql": "SELECT premium, avg(minutes_heard) FROM plays AS T1 JOIN listeners AS T2 ON T1.listener_id = T2.listener_id GROUP BY premium",
+   "correct_sql": "SELECT l.premium, AVG(p.minutes_heard) FROM plays p JOIN listeners l ON p.listener_id = l.listener_id GROUP BY l.premium",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which listeners have played both Comedy and Science shows? Give usernames.",
+   "correct": true,
+   "model_sql": "SELECT username FROM listeners AS T1 JOIN plays AS T2 ON T1.listener_id = T2.listener_id WHERE T2.episode_id IN (SELECT episode_id FROM episodes WHERE show_id IN (SELECT show_id FROM shows WHERE topic = 'Comedy')) INTERSECT SELECT username FROM listeners AS T1 JOIN plays AS T2 ON T1.listener_id = T2.listener_id WHERE T2.episode_id IN (SELECT episode_id FROM episodes WHERE show_id IN (SELECT show_id FROM shows WHERE topic = 'Science'))",
+   "correct_sql": "SELECT l.username FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id WHERE s.topic IN ('Comedy', 'Science') GROUP BY l.listener_id HAVING COUNT(DISTINCT s.topic) = 2",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "What is the average number of episodes per show?",
+   "correct": true,
+   "model_sql": "SELECT avg(n) FROM (SELECT count(*) AS n FROM episodes GROUP BY show_id)",
+   "correct_sql": "SELECT AVG(n) FROM (SELECT COUNT(*) AS n FROM episodes GROUP BY show_id)",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "How many plays came from the same country as the host of the show?",
+   "correct": false,
+   "model_sql": "SELECT count(*) FROM plays AS T1 JOIN episodes AS T2 ON T1.episode_id = T2.episode_id JOIN shows AS T3 ON T2.show_id = T3.show_id JOIN hosts AS T4 ON T3.host_id = T4.host_id WHERE T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id = T4.host_id AND T1.listener_id",
+   "correct_sql": "SELECT COUNT(*) FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id WHERE h.country = l.country",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which episodes are longer than 100 minutes? Give the titles.",
+   "correct": true,
+   "model_sql": "SELECT title FROM episodes WHERE length_minutes > 100",
+   "correct_sql": "SELECT title FROM episodes WHERE length_minutes > 100",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "Which host has the highest average rating?",
+   "correct": false,
+   "model_sql": "SELECT host_id FROM hosts AS T1 JOIN plays AS T2 ON T1.host_id = T2.episode_id JOIN episodes AS T3 ON T2.episode_id = T3.show_id GROUP BY host_id ORDER BY avg(T2.rating) DESC LIMIT 1",
+   "correct_sql": "SELECT h.name FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id GROUP BY h.host_id ORDER BY AVG(p.rating) DESC LIMIT 1",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "What percentage of plays got 5 stars, counting only rated plays?",
+   "correct": true,
+   "model_sql": "SELECT 100.0 * SUM(rating = 5) / COUNT(*) FROM plays WHERE rating IS NOT NULL",
+   "correct_sql": "SELECT 100.0 * SUM(rating = 5) / COUNT(rating) FROM plays",
+   "error": ""
+  },
+  {
+   "level": "podcasts",
+   "question": "For each topic, how many different listeners are there?",
+   "correct": false,
+   "model_sql": "SELECT count(DISTINCT listener_id) FROM plays GROUP BY topic",
+   "correct_sql": "SELECT s.topic, COUNT(DISTINCT p.listener_id) FROM plays p JOIN episodes e ON p.episode_id = e.episode_id JOIN shows s ON e.show_id = s.show_id JOIN hosts h ON s.host_id = h.host_id JOIN listeners l ON p.listener_id = l.listener_id GROUP BY s.topic",
+   "error": "no such column: topic"
+  },
+  {
+   "level": "podcasts",
+   "question": "Which country has the most listeners?",
+   "correct": true,
+   "model_sql": "SELECT country FROM listeners GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1",
+   "correct_sql": "SELECT country FROM listeners GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": ""
+  }
+ ]
+}
